@@ -343,6 +343,16 @@
       "skillFolderHash": "759639ab6e4ad2a8578dbf3a4d8cae7a43ecc64f",
       "installedAt": "2026-11-09T14:50:43.488Z",
       "updatedAt": "2026-11-16T05:17:43.842Z"
+    },
+    "diagram-design": {
+      "source": "cathrynlavery/diagram-design",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cathrynlavery/diagram-design.git",
+      "commit": "795eec47fd376e5dda0b9e056a49520060cd2f13",
+      "skillPath": "skills/diagram-design/SKILL.md",
+      "skillFolderHash": "f337988b404562c52254397c65dd49455c1398fb",
+      "installedAt": "2026-11-28T14:10:15.420Z",
+      "updatedAt": "2026-11-28T14:10:15.420Z"
     }
   },
   "dismissed": {
