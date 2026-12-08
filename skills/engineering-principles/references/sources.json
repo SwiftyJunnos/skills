@@ -1,71 +1,41 @@
 {
   "schemaVersion": 1,
   "repository": "cursor/plugins",
-  "revision": "2776ddd2355d6d6c8747d3964600f28daf62f049",
-  "importedAt": "2026-11-06T14:32:45.418614+00:00",
+  "revision": "faa9c56d0f8034ef75948c7f0dc411ff2d950251",
+  "importedAt": "2026-12-08T22:47:49.624588+00:00",
   "policy": "Reviewed local adaptation; no automatic upstream updates.",
   "transformation": "Rewrite relative Markdown links to the bundled reference layout; preserve all other source text.",
   "files": [
     {
       "sourcePath": "pstack/skills/principle-attack-the-premise/SKILL.md",
-      "sourceUrl": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/skills/principle-attack-the-premise/SKILL.md",
-      "sourceBlobSha": "e9a6d499606992edd9963b80f8f8f57feaccb221",
-      "sourceSha256": "6a932884daad4aa189e9b5d1665226bbc75621d4d2a398fd4003bebd382f4599",
+      "sourceUrl": "https://github.com/cursor/plugins/blob/faa9c56d0f8034ef75948c7f0dc411ff2d950251/pstack/skills/principle-attack-the-premise/SKILL.md",
+      "sourceBlobSha": "5ee25b02e701ca3e304122248a412d2372ab097c",
+      "sourceSha256": "831e916c540f4b6b720b7472aeea6e6ef93996655e36cc2517221f6f2081b480",
       "localPath": "references/principles/attack-the-premise.md",
-      "localSha256": "43ef94dc949c653b39952390da77e31c3cc490432be235636c1542d131fac7ec",
-      "linkRewrites": [
-        {
-          "from": "../principle-build-the-lever/SKILL.md",
-          "to": "build-the-lever.md"
-        },
-        {
-          "from": "../principle-fix-root-causes/SKILL.md",
-          "to": "fix-root-causes.md"
-        },
-        {
-          "from": "../principle-laziness-protocol/SKILL.md",
-          "to": "laziness-protocol.md"
-        },
-        {
-          "from": "../principle-redesign-from-first-principles/SKILL.md",
-          "to": "redesign-from-first-principles.md"
-        }
-      ]
+      "localSha256": "831e916c540f4b6b720b7472aeea6e6ef93996655e36cc2517221f6f2081b480",
+      "linkRewrites": []
     },
     {
       "sourcePath": "pstack/skills/principle-boundary-discipline/SKILL.md",
-      "sourceUrl": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/skills/principle-boundary-discipline/SKILL.md",
-      "sourceBlobSha": "dfe9a6fb0e5acd6ae43a41437ee0951adfe839cb",
-      "sourceSha256": "62ac2862c2caa22dd14531f51c9c6bb445ceb198ca98a687e25b4d47c1f10a28",
+      "sourceUrl": "https://github.com/cursor/plugins/blob/faa9c56d0f8034ef75948c7f0dc411ff2d950251/pstack/skills/principle-boundary-discipline/SKILL.md",
+      "sourceBlobSha": "95b2209ce7d15ddbca7c2bf6ef3626ffdc8d595e",
+      "sourceSha256": "c02c26cca3906bfd57829535f8fa7ee9e00df037b4dbb24e5f85ec9e12710b48",
       "localPath": "references/principles/boundary-discipline.md",
-      "localSha256": "62ac2862c2caa22dd14531f51c9c6bb445ceb198ca98a687e25b4d47c1f10a28",
+      "localSha256": "c02c26cca3906bfd57829535f8fa7ee9e00df037b4dbb24e5f85ec9e12710b48",
       "linkRewrites": []
     },
     {
       "sourcePath": "pstack/skills/principle-build-the-lever/SKILL.md",
-      "sourceUrl": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/skills/principle-build-the-lever/SKILL.md",
-      "sourceBlobSha": "cbf003850489d95fea78e64198fd972c35b1aad3",
-      "sourceSha256": "3434b0ad0c640c6f1d7960be7a8986c3bcdc14e26060360dec29903df60074ff",
+      "sourceUrl": "https://github.com/cursor/plugins/blob/faa9c56d0f8034ef75948c7f0dc411ff2d950251/pstack/skills/principle-build-the-lever/SKILL.md",
+      "sourceBlobSha": "8f9b5a931b10839ad5ef71ce43d5411c2c7a1f6b",
+      "sourceSha256": "753d81cf9ca2a4e9d1f057429f0c63c9c622e6022dd877ec97ec15f442076aac",
       "localPath": "references/principles/build-the-lever.md",
-      "localSha256": "1484f8037bcca50662d4491f281e5863b3f2cdad27318048077ee909eeeb4b46",
-      "linkRewrites": [
-        {
-          "from": "../principle-laziness-protocol/SKILL.md",
-          "to": "laziness-protocol.md"
-        },
-        {
-          "from": "../principle-encode-lessons-in-structure/SKILL.md",
-          "to": "encode-lessons-in-structure.md"
-        },
-        {
-          "from": "../principle-prove-it-works/SKILL.md",
-          "to": "prove-it-works.md"
-        }
-      ]
+      "localSha256": "753d81cf9ca2a4e9d1f057429f0c63c9c622e6022dd877ec97ec15f442076aac",
+      "linkRewrites": []
     },
     {
       "sourcePath": "pstack/skills/principle-encode-lessons-in-structure/SKILL.md",
-      "sourceUrl": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/skills/principle-encode-lessons-in-structure/SKILL.md",
+      "sourceUrl": "https://github.com/cursor/plugins/blob/faa9c56d0f8034ef75948c7f0dc411ff2d950251/pstack/skills/principle-encode-lessons-in-structure/SKILL.md",
       "sourceBlobSha": "4a96f77fe70e36cb030f9c5efa142f66877bf58a",
       "sourceSha256": "228963799189f481827d6f28065f278bc2008ffa37030b1234cbd5814d36b9e9",
       "localPath": "references/principles/encode-lessons-in-structure.md",
@@ -74,7 +44,7 @@
     },
     {
       "sourcePath": "pstack/skills/principle-exhaust-the-design-space/SKILL.md",
-      "sourceUrl": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/skills/principle-exhaust-the-design-space/SKILL.md",
+      "sourceUrl": "https://github.com/cursor/plugins/blob/faa9c56d0f8034ef75948c7f0dc411ff2d950251/pstack/skills/principle-exhaust-the-design-space/SKILL.md",
       "sourceBlobSha": "395a0839126bb231430a9c9da02ebab5422557d5",
       "sourceSha256": "2de83d99f93f60ec6313455b0bc9aa9f0bfb93dd59f414f403691322db00d4db",
       "localPath": "references/principles/exhaust-the-design-space.md",
@@ -83,7 +53,7 @@
     },
     {
       "sourcePath": "pstack/skills/principle-experience-first/SKILL.md",
-      "sourceUrl": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/skills/principle-experience-first/SKILL.md",
+      "sourceUrl": "https://github.com/cursor/plugins/blob/faa9c56d0f8034ef75948c7f0dc411ff2d950251/pstack/skills/principle-experience-first/SKILL.md",
       "sourceBlobSha": "5ea51741302cf3af4cc0b90ec70815bd3208dbf2",
       "sourceSha256": "58903529d733b1c1a7c9ccf127d45ef3c7d0d9f0b81164a4dc6b80efe6f2912b",
       "localPath": "references/principles/experience-first.md",
@@ -92,43 +62,39 @@
     },
     {
       "sourcePath": "pstack/skills/principle-explain-the-number/SKILL.md",
-      "sourceUrl": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/skills/principle-explain-the-number/SKILL.md",
-      "sourceBlobSha": "3948ad34092437918f366e2cbb270e9ae31977fb",
-      "sourceSha256": "3c84fbf9a7d9842abcfcd134010782b32092ac3d3fb4aaf9ed5732dca83aa58c",
+      "sourceUrl": "https://github.com/cursor/plugins/blob/faa9c56d0f8034ef75948c7f0dc411ff2d950251/pstack/skills/principle-explain-the-number/SKILL.md",
+      "sourceBlobSha": "7ff00fcf8805872cfb500308ed2bdf5fdd5d6b8b",
+      "sourceSha256": "e6a3f00991f4949cf18a0b5c77dd3126ca4402b8553f88c9c7905e577512676e",
       "localPath": "references/principles/explain-the-number.md",
-      "localSha256": "b3290a004012f7c90a9f6ffa8a5a05cc131bb39e397d0d1fbd13f38cebca869e",
+      "localSha256": "5038b1e6e909d91d59755619cca5097c6b17c36c30aa4d31dd5aa18ac46f7b5d",
       "linkRewrites": [
         {
           "from": "../benchmark-checklist/SKILL.md",
           "to": "../benchmark-checklist.md"
-        },
-        {
-          "from": "../principle-prove-it-works/SKILL.md",
-          "to": "prove-it-works.md"
         }
       ]
     },
     {
       "sourcePath": "pstack/skills/principle-fix-root-causes/SKILL.md",
-      "sourceUrl": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/skills/principle-fix-root-causes/SKILL.md",
-      "sourceBlobSha": "14fc189fa1ec3fb1614b0a3c75557f92943d8f13",
-      "sourceSha256": "8df3c8c3fe57eb0055a5c8efab8ab144557fdf301da70b1cdc77a3a3ef3f3052",
+      "sourceUrl": "https://github.com/cursor/plugins/blob/faa9c56d0f8034ef75948c7f0dc411ff2d950251/pstack/skills/principle-fix-root-causes/SKILL.md",
+      "sourceBlobSha": "b5e41168eb5944f583cf1d225e39552a48473dfe",
+      "sourceSha256": "79afd7e67d8951203231f6f1ccfc7b4a1f30d8d6cdb68e92755c80012414dbeb",
       "localPath": "references/principles/fix-root-causes.md",
-      "localSha256": "8df3c8c3fe57eb0055a5c8efab8ab144557fdf301da70b1cdc77a3a3ef3f3052",
+      "localSha256": "79afd7e67d8951203231f6f1ccfc7b4a1f30d8d6cdb68e92755c80012414dbeb",
       "linkRewrites": []
     },
     {
       "sourcePath": "pstack/skills/principle-foundational-thinking/SKILL.md",
-      "sourceUrl": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/skills/principle-foundational-thinking/SKILL.md",
-      "sourceBlobSha": "19cc6c0eaa6fcbc2863fb73d1d25ca196c6a46e0",
-      "sourceSha256": "864b827e8199d946ce58beca0f89c4ed4099ed6e426fb698a3aaa45de2a9eea2",
+      "sourceUrl": "https://github.com/cursor/plugins/blob/faa9c56d0f8034ef75948c7f0dc411ff2d950251/pstack/skills/principle-foundational-thinking/SKILL.md",
+      "sourceBlobSha": "4571b23e34a5037d44c152d966e37650450c9724",
+      "sourceSha256": "5c63eecf4b83ea5a99eda7a95a96cac0929d2dce7393d7089c83917bc12cf820",
       "localPath": "references/principles/foundational-thinking.md",
-      "localSha256": "864b827e8199d946ce58beca0f89c4ed4099ed6e426fb698a3aaa45de2a9eea2",
+      "localSha256": "5c63eecf4b83ea5a99eda7a95a96cac0929d2dce7393d7089c83917bc12cf820",
       "linkRewrites": []
     },
     {
       "sourcePath": "pstack/skills/principle-guard-the-context-window/SKILL.md",
-      "sourceUrl": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/skills/principle-guard-the-context-window/SKILL.md",
+      "sourceUrl": "https://github.com/cursor/plugins/blob/faa9c56d0f8034ef75948c7f0dc411ff2d950251/pstack/skills/principle-guard-the-context-window/SKILL.md",
       "sourceBlobSha": "0a1d3cfcf4539fe048887174000fecbf2fa40e81",
       "sourceSha256": "af0b9dd70b43628ce4a59a4d332e9d9ad055084e460f430e7a757495c627e81a",
       "localPath": "references/principles/guard-the-context-window.md",
@@ -137,7 +103,7 @@
     },
     {
       "sourcePath": "pstack/skills/principle-laziness-protocol/SKILL.md",
-      "sourceUrl": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/skills/principle-laziness-protocol/SKILL.md",
+      "sourceUrl": "https://github.com/cursor/plugins/blob/faa9c56d0f8034ef75948c7f0dc411ff2d950251/pstack/skills/principle-laziness-protocol/SKILL.md",
       "sourceBlobSha": "016c3c7c8dfffd995c1a02135a62248e6625879b",
       "sourceSha256": "1be6e7a435f26a75a76eb848b9c3d611b9977d0f5822361753244da25ca3ca45",
       "localPath": "references/principles/laziness-protocol.md",
@@ -146,16 +112,16 @@
     },
     {
       "sourcePath": "pstack/skills/principle-make-operations-idempotent/SKILL.md",
-      "sourceUrl": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/skills/principle-make-operations-idempotent/SKILL.md",
-      "sourceBlobSha": "c93f323d694a4d310515ea27165a093d399bc55e",
-      "sourceSha256": "7aa9327cf1f1aa057e95d47a0a78bd88a8f9d556b608866fee939d455a53a019",
+      "sourceUrl": "https://github.com/cursor/plugins/blob/faa9c56d0f8034ef75948c7f0dc411ff2d950251/pstack/skills/principle-make-operations-idempotent/SKILL.md",
+      "sourceBlobSha": "7c61fe4b203bfae1de7db570af4c57fd0ba0a3d3",
+      "sourceSha256": "76ad0a99b6ff2a05a159accfeee48412d62f62774eb8d05bbff26a1f3aa3eab5",
       "localPath": "references/principles/make-operations-idempotent.md",
-      "localSha256": "7aa9327cf1f1aa057e95d47a0a78bd88a8f9d556b608866fee939d455a53a019",
+      "localSha256": "76ad0a99b6ff2a05a159accfeee48412d62f62774eb8d05bbff26a1f3aa3eab5",
       "linkRewrites": []
     },
     {
       "sourcePath": "pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
-      "sourceUrl": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
+      "sourceUrl": "https://github.com/cursor/plugins/blob/faa9c56d0f8034ef75948c7f0dc411ff2d950251/pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
       "sourceBlobSha": "57ddd7b27d06ba4ee9e2d3811880476a18b88df6",
       "sourceSha256": "580ad9bb1a0994ecb924321ba49efc38a2f85c64e22c76fb133f57a78272a2e6",
       "localPath": "references/principles/migrate-callers-then-delete-legacy-apis.md",
@@ -164,30 +130,25 @@
     },
     {
       "sourcePath": "pstack/skills/principle-minimize-reader-load/SKILL.md",
-      "sourceUrl": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/skills/principle-minimize-reader-load/SKILL.md",
-      "sourceBlobSha": "628999088c5d05c1c546b3a3ca89da553cd3f3b2",
-      "sourceSha256": "1ea2b7fef2391cae5844c4efdbd59031f775e8a52d06b7495d707229a200dcca",
+      "sourceUrl": "https://github.com/cursor/plugins/blob/faa9c56d0f8034ef75948c7f0dc411ff2d950251/pstack/skills/principle-minimize-reader-load/SKILL.md",
+      "sourceBlobSha": "19dd4876d6e92c04caa2729d37ac87ac126d20ed",
+      "sourceSha256": "22d27deffb0a3726858d0d4b02d71acd4a3eb4d44e218bc89b66e49dc9823937",
       "localPath": "references/principles/minimize-reader-load.md",
-      "localSha256": "b7873443c7be3189c91547f6275e2282208e07eb71fcdc165b8169b6f34295a3",
-      "linkRewrites": [
-        {
-          "from": "../principle-guard-the-context-window/SKILL.md",
-          "to": "guard-the-context-window.md"
-        }
-      ]
+      "localSha256": "22d27deffb0a3726858d0d4b02d71acd4a3eb4d44e218bc89b66e49dc9823937",
+      "linkRewrites": []
     },
     {
       "sourcePath": "pstack/skills/principle-model-the-domain/SKILL.md",
-      "sourceUrl": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/skills/principle-model-the-domain/SKILL.md",
-      "sourceBlobSha": "09b7c739955facf03f08f66e1e329745d2f8880e",
-      "sourceSha256": "52c0d85e0c3827c41c18299b642657d7b47eaf77b7b31609e42e0df42b84c75f",
+      "sourceUrl": "https://github.com/cursor/plugins/blob/faa9c56d0f8034ef75948c7f0dc411ff2d950251/pstack/skills/principle-model-the-domain/SKILL.md",
+      "sourceBlobSha": "88ba012f47bd51b2db0758c657610d56f871e1ba",
+      "sourceSha256": "97c6214dc6a18b93177dda6429185a8640878b36ddee6ec9400c23a0eb9be2d8",
       "localPath": "references/principles/model-the-domain.md",
-      "localSha256": "52c0d85e0c3827c41c18299b642657d7b47eaf77b7b31609e42e0df42b84c75f",
+      "localSha256": "97c6214dc6a18b93177dda6429185a8640878b36ddee6ec9400c23a0eb9be2d8",
       "linkRewrites": []
     },
     {
       "sourcePath": "pstack/skills/principle-never-block-on-the-human/SKILL.md",
-      "sourceUrl": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/skills/principle-never-block-on-the-human/SKILL.md",
+      "sourceUrl": "https://github.com/cursor/plugins/blob/faa9c56d0f8034ef75948c7f0dc411ff2d950251/pstack/skills/principle-never-block-on-the-human/SKILL.md",
       "sourceBlobSha": "4f59bdc69f79d536b30b0014a563ed3be05b8b62",
       "sourceSha256": "05030a7a083c337676f793881b4e93cd218e8f1dd676529f56e6ac1d3efb8d1f",
       "localPath": "references/principles/never-block-on-the-human.md",
@@ -196,7 +157,7 @@
     },
     {
       "sourcePath": "pstack/skills/principle-outcome-oriented-execution/SKILL.md",
-      "sourceUrl": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/skills/principle-outcome-oriented-execution/SKILL.md",
+      "sourceUrl": "https://github.com/cursor/plugins/blob/faa9c56d0f8034ef75948c7f0dc411ff2d950251/pstack/skills/principle-outcome-oriented-execution/SKILL.md",
       "sourceBlobSha": "c49be0bc74783f0dee013101365ae09b2abb48a2",
       "sourceSha256": "10eb91633aa570355ba4bb37088fcade2b22e498df7a58edc749e65bc5a78e2d",
       "localPath": "references/principles/outcome-oriented-execution.md",
@@ -205,16 +166,16 @@
     },
     {
       "sourcePath": "pstack/skills/principle-prove-it-works/SKILL.md",
-      "sourceUrl": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/skills/principle-prove-it-works/SKILL.md",
-      "sourceBlobSha": "5dc14a3b06f9d579e5c17cd8a7242f432ddb3125",
-      "sourceSha256": "ec79a15025bac8d33d62011c54f3b612733fd2a024e623b531b3637aa75070e2",
+      "sourceUrl": "https://github.com/cursor/plugins/blob/faa9c56d0f8034ef75948c7f0dc411ff2d950251/pstack/skills/principle-prove-it-works/SKILL.md",
+      "sourceBlobSha": "1c293b3c3ad0f7cb021858b17e7588d30a0a1acb",
+      "sourceSha256": "3d6c482e341974cfcb8d19ebf66fb1d4274d8673af35e36d3c231a6aa9e03f25",
       "localPath": "references/principles/prove-it-works.md",
-      "localSha256": "ec79a15025bac8d33d62011c54f3b612733fd2a024e623b531b3637aa75070e2",
+      "localSha256": "3d6c482e341974cfcb8d19ebf66fb1d4274d8673af35e36d3c231a6aa9e03f25",
       "linkRewrites": []
     },
     {
       "sourcePath": "pstack/skills/principle-redesign-from-first-principles/SKILL.md",
-      "sourceUrl": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/skills/principle-redesign-from-first-principles/SKILL.md",
+      "sourceUrl": "https://github.com/cursor/plugins/blob/faa9c56d0f8034ef75948c7f0dc411ff2d950251/pstack/skills/principle-redesign-from-first-principles/SKILL.md",
       "sourceBlobSha": "5ca5246cbb0fa08884ce17b0d22c117ae1ad67b8",
       "sourceSha256": "170e0a658783e43fee8ec5a8c2422a4abb8f69cef621dd1819a95910b8207034",
       "localPath": "references/principles/redesign-from-first-principles.md",
@@ -223,25 +184,25 @@
     },
     {
       "sourcePath": "pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md",
-      "sourceUrl": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md",
-      "sourceBlobSha": "ff93b4a2032c08e2232992a9a24f2891ee14e58f",
-      "sourceSha256": "05294b40448e927c5da1c7b6f5c6b9fed3744637e3833d2d948b9154a9dd00bb",
+      "sourceUrl": "https://github.com/cursor/plugins/blob/faa9c56d0f8034ef75948c7f0dc411ff2d950251/pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md",
+      "sourceBlobSha": "6a4c3b876b694097a12003996588f557d2b55d0e",
+      "sourceSha256": "2e5625d686b657e0b607c329fd8043bf50261b808239308fe4c6776e2817e95a",
       "localPath": "references/principles/separate-before-serializing-shared-state.md",
-      "localSha256": "05294b40448e927c5da1c7b6f5c6b9fed3744637e3833d2d948b9154a9dd00bb",
+      "localSha256": "2e5625d686b657e0b607c329fd8043bf50261b808239308fe4c6776e2817e95a",
       "linkRewrites": []
     },
     {
       "sourcePath": "pstack/skills/principle-sequence-verifiable-units/SKILL.md",
-      "sourceUrl": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/skills/principle-sequence-verifiable-units/SKILL.md",
-      "sourceBlobSha": "986371260ebccd9a5a6818c9561e88c1d270d0ee",
-      "sourceSha256": "2ccbbacc56ace5afdfb8670cef19d7bd009fb2a0033b9a741cbdf2b6baf72187",
+      "sourceUrl": "https://github.com/cursor/plugins/blob/faa9c56d0f8034ef75948c7f0dc411ff2d950251/pstack/skills/principle-sequence-verifiable-units/SKILL.md",
+      "sourceBlobSha": "3998185a29f287f6f30f0909c98ac4e2af5ddb97",
+      "sourceSha256": "ab0cc331cf317c07bb0ed6dd13ee9f618338b36e4e851521977bc5c4a8d429e1",
       "localPath": "references/principles/sequence-verifiable-units.md",
-      "localSha256": "2ccbbacc56ace5afdfb8670cef19d7bd009fb2a0033b9a741cbdf2b6baf72187",
+      "localSha256": "ab0cc331cf317c07bb0ed6dd13ee9f618338b36e4e851521977bc5c4a8d429e1",
       "linkRewrites": []
     },
     {
       "sourcePath": "pstack/skills/principle-subtract-before-you-add/SKILL.md",
-      "sourceUrl": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/skills/principle-subtract-before-you-add/SKILL.md",
+      "sourceUrl": "https://github.com/cursor/plugins/blob/faa9c56d0f8034ef75948c7f0dc411ff2d950251/pstack/skills/principle-subtract-before-you-add/SKILL.md",
       "sourceBlobSha": "b8740ba6f06922d8e7ef3b23f9fb16e0fc4a876f",
       "sourceSha256": "8c93bb9d1a7f38e2ef37655d93f0e790fa59903105af3d500cc8a663ebe45f3f",
       "localPath": "references/principles/subtract-before-you-add.md",
@@ -250,34 +211,34 @@
     },
     {
       "sourcePath": "pstack/skills/principle-test-behavior-not-implementation/SKILL.md",
-      "sourceUrl": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/skills/principle-test-behavior-not-implementation/SKILL.md",
-      "sourceBlobSha": "78c9389bfe707d6d56485ade32c59150958228f9",
-      "sourceSha256": "f7223698623b6a26fea49c751e466b38e6691b1f32ce841d3983e7ffbe2b74a6",
+      "sourceUrl": "https://github.com/cursor/plugins/blob/faa9c56d0f8034ef75948c7f0dc411ff2d950251/pstack/skills/principle-test-behavior-not-implementation/SKILL.md",
+      "sourceBlobSha": "094b9427aa64294afd64d83e9495a5ee303631e0",
+      "sourceSha256": "42afc1a2c7176363b6410cfde06a9fd3e96f5022ba86bdb8de4838ad65c2442d",
       "localPath": "references/principles/test-behavior-not-implementation.md",
-      "localSha256": "f7223698623b6a26fea49c751e466b38e6691b1f32ce841d3983e7ffbe2b74a6",
+      "localSha256": "42afc1a2c7176363b6410cfde06a9fd3e96f5022ba86bdb8de4838ad65c2442d",
       "linkRewrites": []
     },
     {
       "sourcePath": "pstack/skills/principle-type-system-discipline/SKILL.md",
-      "sourceUrl": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/skills/principle-type-system-discipline/SKILL.md",
-      "sourceBlobSha": "9fa08b0b17d536ce751fffa90134be8fb03699c7",
-      "sourceSha256": "5cdaf79785e3c12b2592b9469ee8c272143eb86ab7a18d8382197cea5fd30106",
+      "sourceUrl": "https://github.com/cursor/plugins/blob/faa9c56d0f8034ef75948c7f0dc411ff2d950251/pstack/skills/principle-type-system-discipline/SKILL.md",
+      "sourceBlobSha": "852aab0340246c0d0dfd59ea6be962ce40a31272",
+      "sourceSha256": "9cd1ce345bc9d666c73c64c89c89164217b659aa4c4dde5600cbbe6f6e775461",
       "localPath": "references/principles/type-system-discipline.md",
-      "localSha256": "5cdaf79785e3c12b2592b9469ee8c272143eb86ab7a18d8382197cea5fd30106",
+      "localSha256": "9cd1ce345bc9d666c73c64c89c89164217b659aa4c4dde5600cbbe6f6e775461",
       "linkRewrites": []
     },
     {
       "sourcePath": "pstack/skills/benchmark-checklist/SKILL.md",
-      "sourceUrl": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/skills/benchmark-checklist/SKILL.md",
-      "sourceBlobSha": "e901d1fdbc9ffce53e94d6514be7d9a22e771a1a",
-      "sourceSha256": "ba109e96c8f6c1c391baccf19e5d11e14370df7b3f2605e1572cd565a6c0fca0",
+      "sourceUrl": "https://github.com/cursor/plugins/blob/faa9c56d0f8034ef75948c7f0dc411ff2d950251/pstack/skills/benchmark-checklist/SKILL.md",
+      "sourceBlobSha": "88546fa684c003625a13d61b975ced97b8fcb90e",
+      "sourceSha256": "5efd79495e3eebf3b53814861330fe812458212958f8f009492e866c329161f6",
       "localPath": "references/benchmark-checklist.md",
-      "localSha256": "ba109e96c8f6c1c391baccf19e5d11e14370df7b3f2605e1572cd565a6c0fca0",
+      "localSha256": "5efd79495e3eebf3b53814861330fe812458212958f8f009492e866c329161f6",
       "linkRewrites": []
     },
     {
       "sourcePath": "pstack/skills/typescript-best-practices/SKILL.md",
-      "sourceUrl": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/skills/typescript-best-practices/SKILL.md",
+      "sourceUrl": "https://github.com/cursor/plugins/blob/faa9c56d0f8034ef75948c7f0dc411ff2d950251/pstack/skills/typescript-best-practices/SKILL.md",
       "sourceBlobSha": "e1e5aa7c97ed39c425d60d933a96424a3f14539e",
       "sourceSha256": "ec1dac086d3708e5940d45d250c30a37dd953b4e3cb2ca0692f5851d7a039e27",
       "localPath": "references/typescript-best-practices.md",
@@ -286,7 +247,7 @@
     },
     {
       "sourcePath": "pstack/LICENSE",
-      "sourceUrl": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/LICENSE",
+      "sourceUrl": "https://github.com/cursor/plugins/blob/faa9c56d0f8034ef75948c7f0dc411ff2d950251/pstack/LICENSE",
       "sourceBlobSha": "6b5400237fdf6545be0b8fae370d6f2fcff8fb25",
       "sourceSha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
       "localPath": "LICENSE",
@@ -295,7 +256,7 @@
     },
     {
       "sourcePath": "pstack/skills/typescript-best-practices/references/patterns.md",
-      "sourceUrl": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/skills/typescript-best-practices/references/patterns.md",
+      "sourceUrl": "https://github.com/cursor/plugins/blob/faa9c56d0f8034ef75948c7f0dc411ff2d950251/pstack/skills/typescript-best-practices/references/patterns.md",
       "sourceBlobSha": "f8dd99b63ecb469a090b8fa0a7e235d3239cb9ec",
       "sourceSha256": "12e70c9419a8b3f5d6a1ab80e272c1f00a43ac0b3bbf72d68199033570e5de77",
       "localPath": "references/patterns.md",

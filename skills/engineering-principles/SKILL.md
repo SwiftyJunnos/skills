@@ -1,10 +1,10 @@
 ---
 name: engineering-principles
-description: "Engineering decision rules for repeated failed fixes, domain-state design, retryable operations, concurrent writes, test review, performance claims, and staged migrations."
+description: "Engineering decision rules for non-trivial coding work. Use when implementing features, refactoring, designing types or state, writing concurrent or retryable logic, hitting repeated failed fixes, writing or reviewing tests, reporting performance numbers, or running staged migrations."
 license: MIT
 metadata:
   source: "https://github.com/cursor/plugins/tree/main/pstack"
-  upstream-revision: "2776ddd2355d6d6c8747d3964600f28daf62f049"
+  upstream-revision: "faa9c56d0f8034ef75948c7f0dc411ff2d950251"
 ---
 
 # Engineering principles
