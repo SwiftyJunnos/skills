@@ -24,7 +24,7 @@ The loader is read-only. If it reports an error, fix the configuration before op
 - `host_id`: match this exact Simlock host ID when set. A missing match is an error, not a reason to try another host.
 - `host_label`: when `host_id` is null, match this exact label.
 - When both selectors are null, use the only ready Simlock host. If several are ready, ask which to use and save the choice locally.
-- `max_leases_per_session`: the positive integer limit on this session's T3 leases.
+- `max_leases_per_session`: the positive integer limit on this session's T3 leases. A project skill that names a higher limit for one of its runs (for example a two-device E2E) sets the limit for that run only; every other device task keeps this value.
 
 Keep runtime state in T3 and Simlock. Discover host readiness, device IDs, ownership and capacity through their tools each time.
 Store no tokens, lease IDs, device inventories or run history in the skill or its local preferences.
