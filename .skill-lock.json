@@ -80,66 +80,6 @@
       "sourceUrl": "https://github.com/emilkowalski/skills.git",
       "updatedAt": "2026-12-08T22:32:29.171Z"
     },
-    "better-accessibility": {
-      "commit": "185cb53a3035d48212cb9b553770400c89e249f3",
-      "installedAt": "2026-08-04T02:50:08.559Z",
-      "skillFolderHash": "8909adb2d824a7757bc6b332b98277b076c06c1a",
-      "skillPath": "skills/better-accessibility/SKILL.md",
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
-      "updatedAt": "2026-12-08T22:33:23.758Z"
-    },
-    "better-colors": {
-      "commit": "185cb53a3035d48212cb9b553770400c89e249f3",
-      "installedAt": "2026-08-04T02:50:08.560Z",
-      "skillFolderHash": "3c3e731f1102df49cdd1f55d7ed8d34188d5c364",
-      "skillPath": "skills/better-colors/SKILL.md",
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
-      "updatedAt": "2026-12-08T22:33:23.770Z"
-    },
-    "better-interface": {
-      "commit": "185cb53a3035d48212cb9b553770400c89e249f3",
-      "installedAt": "2026-08-04T02:50:08.560Z",
-      "skillFolderHash": "03cb6427643188ad5ef76400bb46db5df8a27180",
-      "skillPath": "skills/better-interface/SKILL.md",
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
-      "updatedAt": "2026-12-08T22:33:23.772Z"
-    },
-    "better-layout": {
-      "commit": "185cb53a3035d48212cb9b553770400c89e249f3",
-      "installedAt": "2026-08-04T02:50:08.560Z",
-      "skillFolderHash": "cd8a4735b4bc3f1bd0f7bc84a7e2838bd354d97d",
-      "skillPath": "skills/better-layout/SKILL.md",
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
-      "updatedAt": "2026-12-08T22:33:23.773Z"
-    },
-    "better-typography": {
-      "commit": "185cb53a3035d48212cb9b553770400c89e249f3",
-      "installedAt": "2026-08-04T02:50:08.561Z",
-      "skillFolderHash": "cb24788c1816fa115ec38ac113a1f2f6faa5fa65",
-      "skillPath": "skills/better-typography/SKILL.md",
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
-      "updatedAt": "2026-12-08T22:33:23.775Z"
-    },
-    "better-ui": {
-      "commit": "185cb53a3035d48212cb9b553770400c89e249f3",
-      "installedAt": "2026-08-04T02:50:08.561Z",
-      "skillFolderHash": "ae1d93e57d1c83da9232bb00c3a5ea723e687c4c",
-      "skillPath": "skills/better-ui/SKILL.md",
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jakubkrehel/skills.git",
-      "updatedAt": "2026-12-08T22:33:23.777Z"
-    },
     "break-ui": {
       "commit": "fba220cc17cf5699e925e6b7eac006c36eed0d00",
       "installedAt": "2026-12-08T22:15:31.040Z",
