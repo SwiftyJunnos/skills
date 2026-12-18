@@ -1,0 +1,19 @@
+// expect-reject: vector destination '{%r1, %r2, %r1, %r3}' with a repeated element
+.version 8.8
+.target sm_103a
+.address_size 64
+
+.visible .entry k(
+	.param .u64 k_param_0
+)
+{
+	.reg .b16 %rs<4>;
+	.reg .b32 %r<4>;
+	.reg .b64 %rd<4>;
+	.reg .pred %p<2>;
+
+	ld.param.u64 %rd1, [k_param_0];
+	mov.b32 %r1, 0f3F800000;
+	ld.global.v4.b32 {%r1, %r2, %r1, %r3}, [%rd1];
+	ret;
+}

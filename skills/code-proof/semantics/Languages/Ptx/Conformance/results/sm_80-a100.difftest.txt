@@ -1,0 +1,22 @@
+oracle: NVIDIA PG509-210 cc [8, 0] driver 13000 target sm_80 assembler driver JIT (cuModuleLoadDataEx) (pre-check, not the pin)
+AGREE     bf16_conv.ptx 
+ASM-FAIL  bf16_setp.ptx CUDA_ERROR_INVALID_PTX: ptxas application ptx input, line 28; error   : Feature 'setp.bf16' requires .target sm_90 or higher
+ptxas application ptx input, line 31; error   : Feature 'setp.bf16' require
+AGREE     cmp_selp_sat.ptx 
+AGREE     contraction.ptx 
+AGREE     contraction_rn.ptx 
+ASM-FAIL  cvt_rs.ptx CUDA_ERROR_INVALID_PTX: ptxas application ptx input, line 30; error   : Feature '.rs' not supported on .target 'sm_80'
+ptxas application ptx input, line 38; error   : Feature '.rs' not supported on .t
+AGREE     exp_pipeline.ptx 
+AGREE     f32_abs_nan.ptx 
+AGREE     f32_arith.ptx 
+AGREE     int32_ops.ptx 
+AGREE     int64.ptx 
+AGREE     int64_bits.ptx 
+AGREE     loop.ptx 
+AGREE     reqntid_mismatch.ptx 
+AGREE     scalar_mem.ptx 
+AGREE     setp_s64.ptx 
+AGREE     threads.ptx 
+AGREE     vec_mem.ptx 
+AGREE=16 ASM-FAIL=2

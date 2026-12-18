@@ -1,0 +1,33 @@
+# The toolchain the C# rules must agree with. Pinned: the .NET 10 LTS SDK 10.0.401
+# (dotnet/dotnet tag v10.0.401, VMR commit e34a38d2), whose Roslyn compiles C# 14; host and runtime 10.0.12
+# (dotnet/dotnet tag v10.0.12 = VMR commit 95017c71; dotnet/runtime tag v10.0.12 =
+# 4271d88e). CI downloads the tarball and checks its sha512 (the one published in
+# release-metadata/10.0/releases.json); a local run names its dotnet with $LEANSEM_DOTNET.
+implementation = ".NET SDK / Roslyn C# compiler"
+version = "10.0.401"   # the SDK (ci/pins.py reads `version`)
+sdk_version = "10.0.401"
+sdk_commit = "e34a38d2ae1fc26406a317517196e55c68ff83ab"
+roslyn_commit = "f7797ed513e3035983346552ac2d9ca2281bc2ec"   # provenance only (source-manifest.json of the VMR)
+roslyn_informational_version = "5.9.0-1.26423.113+e34a38d2ae1fc26406a317517196e55c68ff83ab"
+runtime_version = "10.0.12"
+host_vmr_commit = "95017c711e6afc1085133d440e42b4bd78155701"
+runtime_source_commit = "4271d88e0aebf3d04f188f1334c2220d80555ef6"
+tarball = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.401/dotnet-sdk-10.0.401-linux-x64.tar.gz"
+tarball_sha512 = "51c8b999af9e8dd9998c9edc5944e19a90788862068acd38694e098889054ce8c23d4f0c5cccfa16bf187d044562359e5ee69a9f8ad0bbe913ba90311fbce25b"
+target = "net10.0-linux-x64"
+language_version = "14"
+# Meaning-changing settings, the same for the frontend's in-memory compilation
+# (Roslyn's CSharpCompilationOptions) and the oracle's csc: nullable context enabled,
+# no optimisation (Debug), unchecked integer arithmetic (overflow wraps), references =
+# the Microsoft.NETCore.App.Ref 10.0.12 reference pack (not the runtime's assemblies).
+nullable = "enable"
+optimize = false
+check_for_overflow_underflow = false
+compiler_flags = ["-langversion:14", "-nullable:enable", "-optimize-", "-checked-", "-deterministic", "-noconfig", "-nostdlib", "-target:library"]
+reference_pack = "packs/Microsoft.NETCore.App.Ref/10.0.12/ref/net10.0"
+# The oracle's whole environment (nothing inherited): the host finds the runtime under
+# DOTNET_ROOT (the pinned toolchain's directory, added by Frontend/cstool.py); the GC
+# heap is capped at 4 GiB (an allocation beyond it is OutOfMemoryException, not the
+# machine's memory); workstation GC; invariant globalization (no ICU, culture-independent
+# formatting); no tiered PGO (performance only).
+env = { DOTNET_GCHeapHardLimit = "0x100000000", DOTNET_gcServer = "0", DOTNET_SYSTEM_GLOBALIZATION_INVARIANT = "1", DOTNET_TieredPGO = "0", DOTNET_CLI_TELEMETRY_OPTOUT = "1", DOTNET_NOLOGO = "1" }

@@ -1,0 +1,9 @@
+name = "compcertlean"
+version = "0.1.0"
+defaultTargets = ["CompCert"]
+
+# The LGPL-2.1+ subset of the Lean port of CompCert 3.17 used by the release (NOTICE, COPYING.LGPL-2.1).
+# No dependency: Lean core only.
+
+[[lean_lib]]
+name = "CompCert"

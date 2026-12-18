@@ -1,0 +1,56 @@
+// setp.gt.bf16: ordered, false on NaN; each word packs (a << 16) | b and the program tests
+// a > b. Needs sm_90 or later (a pre-check on an older GPU cannot load it).
+// lhl-launch: grid=1 block=1
+// lhl-buf: in 32 words=0x40e140e0,0x40e040e0,0x7fc03f80,0x3f807fc0,0x80000000,0xff807f7f,0x00010000,0xc0e040e0
+// lhl-buf: out 32 fill=0xAAAAAAAA
+// lhl-param: buf in
+// lhl-param: buf out
+.version 8.8
+.target sm_103a
+.address_size 64
+
+.visible .entry k(
+	.param .u64 k_param_0,
+	.param .u64 k_param_1
+)
+{
+	.reg .pred %p<2>;
+	.reg .b16 %rs<3>;
+	.reg .b32 %r<28>;
+	.reg .b64 %rd<12>;
+
+	ld.param.u64 %rd1, [k_param_0];
+	ld.param.u64 %rd2, [k_param_1];
+	ld.global.v4.b32 {%r1, %r2, %r3, %r4}, [%rd1];
+	add.s64 %rd3, %rd1, 16;
+	ld.global.v4.b32 {%r5, %r6, %r7, %r8}, [%rd3];
+	mov.b32 {%rs1, %rs2}, %r1;
+	setp.gt.bf16 %p1, %rs2, %rs1;
+	selp.b32 %r20, 1, 0, %p1;
+	mov.b32 {%rs1, %rs2}, %r2;
+	setp.gt.bf16 %p1, %rs2, %rs1;
+	selp.b32 %r21, 1, 0, %p1;
+	mov.b32 {%rs1, %rs2}, %r3;
+	setp.gt.bf16 %p1, %rs2, %rs1;
+	selp.b32 %r22, 1, 0, %p1;
+	mov.b32 {%rs1, %rs2}, %r4;
+	setp.gt.bf16 %p1, %rs2, %rs1;
+	selp.b32 %r23, 1, 0, %p1;
+	mov.b32 {%rs1, %rs2}, %r5;
+	setp.gt.bf16 %p1, %rs2, %rs1;
+	selp.b32 %r24, 1, 0, %p1;
+	mov.b32 {%rs1, %rs2}, %r6;
+	setp.gt.bf16 %p1, %rs2, %rs1;
+	selp.b32 %r25, 1, 0, %p1;
+	mov.b32 {%rs1, %rs2}, %r7;
+	setp.gt.bf16 %p1, %rs2, %rs1;
+	selp.b32 %r26, 1, 0, %p1;
+	mov.b32 {%rs1, %rs2}, %r8;
+	setp.gt.bf16 %p1, %rs2, %rs1;
+	selp.b32 %r27, 1, 0, %p1;
+	add.s64 %rd10, %rd2, 0;
+	st.global.v4.b32 [%rd10], {%r20, %r21, %r22, %r23};
+	add.s64 %rd11, %rd2, 16;
+	st.global.v4.b32 [%rd11], {%r24, %r25, %r26, %r27};
+	ret;
+}

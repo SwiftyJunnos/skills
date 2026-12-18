@@ -1,0 +1,129 @@
+// Integer operations: wrapping 64-bit arithmetic, the high half of an unsigned product
+// (a division by 3 as a code generator emits it), signed maximum, shifts below, at and past
+// the width, widening multiplication, zero extension and truncation.
+// lhl-launch: grid=1 block=1
+// lhl-buf: out 160 fill=0xAAAAAAAA
+// lhl-param: buf out
+.version 8.8
+.target sm_103a
+.address_size 64
+
+.visible .entry k(
+	.param .u64 k_param_0
+)
+{
+	.reg .b32 %r<48>;
+	.reg .b64 %rd<52>;
+
+	ld.param.u64 %rd1, [k_param_0];
+	mov.b64 %rd2, 10;
+	mov.b64 %rd5, -5;
+	mov.u32 %r1, -1;
+	mul.hi.u64 %rd20, %rd2, -6148914691236517205;
+	shr.u64 %rd21, %rd20, 32;
+	cvt.u32.u64 %r10, %rd20;
+	cvt.u32.u64 %r11, %rd21;
+	st.global.b32 [%rd1+0], %r10;
+	st.global.b32 [%rd1+4], %r11;
+	shr.u64 %rd22, %rd2, 1;
+	shr.u64 %rd23, %rd22, 32;
+	cvt.u32.u64 %r12, %rd22;
+	cvt.u32.u64 %r13, %rd23;
+	st.global.b32 [%rd1+8], %r12;
+	st.global.b32 [%rd1+12], %r13;
+	max.s64 %rd24, %rd5, 0;
+	shr.u64 %rd25, %rd24, 32;
+	cvt.u32.u64 %r14, %rd24;
+	cvt.u32.u64 %r15, %rd25;
+	st.global.b32 [%rd1+16], %r14;
+	st.global.b32 [%rd1+20], %r15;
+	max.s64 %rd26, %rd5, -9;
+	shr.u64 %rd27, %rd26, 32;
+	cvt.u32.u64 %r16, %rd26;
+	cvt.u32.u64 %r17, %rd27;
+	st.global.b32 [%rd1+24], %r16;
+	st.global.b32 [%rd1+28], %r17;
+	shl.b64 %rd28, %rd2, 60;
+	shr.u64 %rd29, %rd28, 32;
+	cvt.u32.u64 %r18, %rd28;
+	cvt.u32.u64 %r19, %rd29;
+	st.global.b32 [%rd1+32], %r18;
+	st.global.b32 [%rd1+36], %r19;
+	shr.u64 %rd30, %rd5, 4;
+	shr.u64 %rd31, %rd30, 32;
+	cvt.u32.u64 %r20, %rd30;
+	cvt.u32.u64 %r21, %rd31;
+	st.global.b32 [%rd1+40], %r20;
+	st.global.b32 [%rd1+44], %r21;
+	mul.lo.s64 %rd32, %rd5, 7;
+	shr.u64 %rd33, %rd32, 32;
+	cvt.u32.u64 %r22, %rd32;
+	cvt.u32.u64 %r23, %rd33;
+	st.global.b32 [%rd1+48], %r22;
+	st.global.b32 [%rd1+52], %r23;
+	sub.s64 %rd34, %rd2, %rd5;
+	shr.u64 %rd35, %rd34, 32;
+	cvt.u32.u64 %r24, %rd34;
+	cvt.u32.u64 %r25, %rd35;
+	st.global.b32 [%rd1+56], %r24;
+	st.global.b32 [%rd1+60], %r25;
+	add.s64 %rd36, %rd5, 3;
+	shr.u64 %rd37, %rd36, 32;
+	cvt.u32.u64 %r26, %rd36;
+	cvt.u32.u64 %r27, %rd37;
+	st.global.b32 [%rd1+64], %r26;
+	st.global.b32 [%rd1+68], %r27;
+	or.b64 %rd38, %rd2, %rd5;
+	shr.u64 %rd39, %rd38, 32;
+	cvt.u32.u64 %r28, %rd38;
+	cvt.u32.u64 %r29, %rd39;
+	st.global.b32 [%rd1+72], %r28;
+	st.global.b32 [%rd1+76], %r29;
+	shl.b64 %rd40, %rd2, 64;
+	shr.u64 %rd41, %rd40, 32;
+	cvt.u32.u64 %r30, %rd40;
+	cvt.u32.u64 %r31, %rd41;
+	st.global.b32 [%rd1+80], %r30;
+	st.global.b32 [%rd1+84], %r31;
+	shr.u64 %rd42, %rd5, 70;
+	shr.u64 %rd43, %rd42, 32;
+	cvt.u32.u64 %r32, %rd42;
+	cvt.u32.u64 %r33, %rd43;
+	st.global.b32 [%rd1+88], %r32;
+	st.global.b32 [%rd1+92], %r33;
+	mul.wide.u32 %rd44, %r1, 16;
+	shr.u64 %rd45, %rd44, 32;
+	cvt.u32.u64 %r34, %rd44;
+	cvt.u32.u64 %r35, %rd45;
+	st.global.b32 [%rd1+96], %r34;
+	st.global.b32 [%rd1+100], %r35;
+	cvt.u64.u32 %rd46, %r1;
+	shr.u64 %rd47, %rd46, 32;
+	cvt.u32.u64 %r36, %rd46;
+	cvt.u32.u64 %r37, %rd47;
+	st.global.b32 [%rd1+104], %r36;
+	st.global.b32 [%rd1+108], %r37;
+	mul.hi.u64 %rd48, %rd5, %rd5;
+	shr.u64 %rd49, %rd48, 32;
+	cvt.u32.u64 %r38, %rd48;
+	cvt.u32.u64 %r39, %rd49;
+	st.global.b32 [%rd1+112], %r38;
+	st.global.b32 [%rd1+116], %r39;
+	mul.lo.s64 %rd50, %rd5, %rd5;
+	shr.u64 %rd51, %rd50, 32;
+	cvt.u32.u64 %r40, %rd50;
+	cvt.u32.u64 %r41, %rd51;
+	st.global.b32 [%rd1+120], %r40;
+	st.global.b32 [%rd1+124], %r41;
+	shl.b32 %r42, %r1, 23;
+	st.global.b32 [%rd1+128], %r42;
+	shr.u32 %r43, %r1, 28;
+	st.global.b32 [%rd1+132], %r43;
+	and.b32 %r44, %r1, 31;
+	st.global.b32 [%rd1+136], %r44;
+	shl.b32 %r45, %r1, 33;
+	st.global.b32 [%rd1+140], %r45;
+	shr.u32 %r46, %r1, 32;
+	st.global.b32 [%rd1+144], %r46;
+	ret;
+}

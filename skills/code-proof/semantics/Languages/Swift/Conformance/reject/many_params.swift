@@ -1,0 +1,2 @@
+// expect-reject: more than 32 parameters
+func f(_ p0: Int, _ p1: Int, _ p2: Int, _ p3: Int, _ p4: Int, _ p5: Int, _ p6: Int, _ p7: Int, _ p8: Int, _ p9: Int, _ p10: Int, _ p11: Int, _ p12: Int, _ p13: Int, _ p14: Int, _ p15: Int, _ p16: Int, _ p17: Int, _ p18: Int, _ p19: Int, _ p20: Int, _ p21: Int, _ p22: Int, _ p23: Int, _ p24: Int, _ p25: Int, _ p26: Int, _ p27: Int, _ p28: Int, _ p29: Int, _ p30: Int, _ p31: Int, _ p32: Int) -> Int { return p0 }

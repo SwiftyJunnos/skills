@@ -1,0 +1,31 @@
+# The PTX the rules must agree with. Pinned: PTX ISA 8.8 for sm_103a, assembled by
+# nvJitLink 13.3 and run on a GB300 GPU (compute capability 10.3) through the CUDA driver
+# API.
+isa_version = "8.8"
+target = "sm_103a"
+address_size = 64
+# The assembler: libnvJitLink from the public wheel nvidia-nvjitlink 13.3.33, identified
+# by its sha256. Not used yet: oracle.py assembles with the driver's JIT and nothing
+# checks the sha256 (README, "Evidence status").
+assembler = "nvJitLink"
+assembler_version = "13.3"
+assembler_wheel = "nvidia-nvjitlink==13.3.33"
+assembler_sha256 = "3ba1e744347cd68617b862eccfd98b125482e882b7a6319f42abc9a768513db8"
+# Options passed to nvJitLink: the architecture only (default optimisation, contraction
+# allowed: the semantics models the code generator's freedom to fuse, README "Contraction").
+assembler_options = ["-arch=sm_103a"]
+# The GPU: cuDeviceGetName and compute capability of device 0, checked on every oracle run.
+gpu_compute_capability = [10, 3]
+gpu_name_prefix = "NVIDIA GB300"
+# The driver (cuDriverGetVersion): measured on the first oracle run on the pinned GPU and
+# then pinned by amending this file; until then the oracle records it and refuses no host.
+driver_version = "unpinned"
+# One thread, one block per case; the output buffer is 16 32-bit words filled with
+# 0xAAAAAAAA before the launch (Semantics/Interp.lean, `outWords`, `outFill`).
+grid = [1, 1, 1]
+block = [1, 1, 1]
+out_words = 16
+out_fill = 0xAAAAAAAA
+# The oracle's whole environment (nothing inherited); the harness adds nothing.
+env = { LC_ALL = "C", CUDA_VISIBLE_DEVICES = "0", CUDA_MODULE_LOADING = "EAGER" }
+timeout_seconds = 60

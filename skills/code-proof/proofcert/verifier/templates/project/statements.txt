@@ -1,0 +1,7 @@
+# One fully-qualified Lean theorem name per line to axiom-check in check.sh
+# (e.g. @@PROJECT@@.Spec.foo_safe). Lines starting with # are comments.
+# Statements of record only: every theorem here must depend on propext,
+# Classical.choice and Quot.sound alone. Do not list a CSem_fun_pre_reached
+# witness whose execution check is proved by native_decide: its one configured
+# axiom (nativePreReachedAxioms of the provenance instance) and
+# native_decide_allow.txt are checked by the build and check.sh step 3.

@@ -1,0 +1,6 @@
+.lake/
+corpora/fetched/
+__pycache__/
+*.olean
+.cache/
+.cache/

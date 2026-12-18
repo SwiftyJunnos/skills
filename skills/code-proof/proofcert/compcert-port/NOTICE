@@ -1,0 +1,170 @@
+All files of this directory are distributed under the GNU Lesser General Public License, version 2.1 or (at
+your option) any later version: COPYING.LGPL-2.1.
+
+The Lean files under CompCert/ of group `compcert-lgpl-2.1+` are translations into Lean 4 of files of CompCert
+3.17 (https://compcert.org), written for the CompCert port of the development repository of this package. Each
+translates files that CompCert 3.17's LICENSE lists as dual-licensed under the INRIA Non-Commercial License
+Agreement and the GNU Lesser General Public License, version 2.1 or any later version; these translations are
+distributed solely under LGPL-2.1-or-later; the INRIA Non-Commercial License Agreement named in the original notice
+does not apply (the LGPL licence is elected for each of them). They were modified from the originals (translated
+from Coq to Lean 4, and adapted). Each file begins with the original per-file notices of its origin files,
+verbatim, and a dated modification notice; the origin files of each module are listed below (column 3, paths of the
+CompCert 3.17 tree).
+
+The files of group `port-original` were written for the port (they translate no CompCert file); each begins
+with its own LGPL-2.1-or-later notice.
+
+CompCert is Copyright Institut National de Recherche en Informatique et en Automatique (INRIA) and AbsInt
+Angewandte Informatik GmbH. The preamble of CompCert 3.17's LICENSE follows, verbatim. It describes the licensing
+of the CompCert distribution as a whole; the files of this directory are distributed solely under
+LGPL-2.1-or-later; the INRIA Non-Commercial License Agreement named in the original notice does not apply:
+
+    All files in this distribution are part of the CompCert verified compiler.
+
+    The CompCert verified compiler is Copyright by Institut National de
+    Recherche en Informatique et en Automatique (INRIA) and
+    AbsInt Angewandte Informatik GmbH.
+
+    The CompCert verified compiler is distributed under the terms of the
+    INRIA Non-Commercial License Agreement given below or under the terms
+    of a Software Usage Agreement of AbsInt Angewandte Informatik GmbH.
+    The latter is a separate contract document.
+
+    The INRIA Non-Commercial License Agreement is a non-free license that
+    grants you the right to use the CompCert verified compiler for
+    educational, research or evaluation purposes only, but prohibits
+    any commercial use.
+
+    For commercial use you need a Software Usage Agreement from
+    AbsInt Angewandte Informatik GmbH.
+
+    The following files in this distribution are dual-licensed both under
+    the INRIA Non-Commercial License Agreement and under the Free Software
+    Foundation GNU Lesser General Public License, either version 2.1 or
+    (at your option) any later version:
+
+      all files in the lib/ directory
+
+      all files in the common/ directory
+
+      cfrontend/C2C.ml
+      cfrontend/Clight.v
+      cfrontend/ClightBigstep.v
+      cfrontend/Cop.v
+      cfrontend/CPragmas.ml
+      cfrontend/Csem.v
+      cfrontend/Cstrategy.v
+      cfrontend/Csyntax.v
+      cfrontend/Ctypes.v
+      cfrontend/Ctyping.v
+      cfrontend/PrintClight.ml
+      cfrontend/PrintCsyntax.ml
+
+      backend/Cminor.v
+      backend/PrintCminor.ml
+
+      all files in the cparser/ directory
+
+      all files in the export/ directory
+
+      the Archi.v, Builtins1.v, CBuiltins.ml, and extractionMachdep.v files
+      in directories aarch64, arm, powerpc, riscV, x86, x86_32, x86_64
+
+      extraction/extraction.v
+
+      configure
+      Makefile
+      Makefile.extr
+      Makefile.menhir
+
+    A copy of the GNU Lesser General Public License version 2.1 is
+    included below.  The choice between the two licenses for the files
+    listed above is left to the user.  If you opt for the GNU Lesser
+    General Public License, these files are free software and can be used
+    both in commercial and non-commercial contexts, subject to the terms
+    of the GNU Lesser General Public License.
+
+    The files contained in the flocq/ directory and its subdirectories are
+    taken from the Flocq project, http://flocq.gforge.inria.fr/. The files
+    contained in the MenhirLib directory are taken from the Menhir
+    project, https://gitlab.inria.fr/fpottier/menhir.  The files from the
+    Flocq project and the files in the MenhirLib directory are Copyright
+    2010-2019 INRIA and distributed under the terms of the GNU Lesser
+    General Public Licence, either version 3 of the licence, or (at your
+    option) any later version. A copy of the GNU Lesser General Public
+    Licence version 3 is included below.
+
+    The files contained in the runtime/ directory and its subdirectories
+    are Copyright 2013-2017 INRIA and distributed under the terms of the BSD
+    3-clause license, included below.
+
+Modules of this package (module, group, origin files):
+
+CompCert.Cfrontend.Clight                               compcert-lgpl-2.1+   cfrontend/Clight.v
+CompCert.Cfrontend.ClightDeterminacy                    compcert-lgpl-2.1+   inferred:cfrontend/Clight.v
+CompCert.Cfrontend.ClightRel                            compcert-lgpl-2.1+   cfrontend/Clight.v common/Events.v
+CompCert.Cfrontend.ClightRelProof                       compcert-lgpl-2.1+   inferred:cfrontend/Clight.v
+CompCert.Cfrontend.ClightSmallstepProof                 compcert-lgpl-2.1+   inferred:cfrontend/Clight.v
+CompCert.Cfrontend.Cop                                  compcert-lgpl-2.1+   cfrontend/Cop.v
+CompCert.Cfrontend.CopInjectProof                       compcert-lgpl-2.1+   cfrontend/Cop.v
+CompCert.Cfrontend.CopProof                             compcert-lgpl-2.1+   cfrontend/Cop.v lib/Integers.v
+CompCert.Cfrontend.CopRel                               compcert-lgpl-2.1+   inferred:cfrontend/Cop.v
+CompCert.Cfrontend.Csem                                 compcert-lgpl-2.1+   cfrontend/Csem.v
+CompCert.Cfrontend.CsemRel                              compcert-lgpl-2.1+   cfrontend/Csem.v common/Events.v common/Determinism.v cfrontend/Cop.v
+CompCert.Cfrontend.Cstrategy                            compcert-lgpl-2.1+   cfrontend/Cstrategy.v
+CompCert.Cfrontend.CstrategyProgress                    compcert-lgpl-2.1+   cfrontend/Cstrategy.v
+CompCert.Cfrontend.CstrategyProgressFinal               compcert-lgpl-2.1+   inferred:cfrontend/Cstrategy.v
+CompCert.Cfrontend.CstrategySafeProof                   compcert-lgpl-2.1+   inferred:cfrontend/Cstrategy.v
+CompCert.Cfrontend.CstrategyStuckProof                  compcert-lgpl-2.1+   inferred:cfrontend/Cstrategy.v
+CompCert.Cfrontend.Csyntax                              compcert-lgpl-2.1+   cfrontend/Csyntax.v
+CompCert.Cfrontend.Ctypes                               compcert-lgpl-2.1+   cfrontend/Ctypes.v
+CompCert.Cfrontend.CtypesProof                          compcert-lgpl-2.1+   cfrontend/Ctypes.v
+CompCert.Cfrontend.MemorySemanticsWf                    port-original        port-original
+CompCert.Cfrontend.PointerInjectProof                   port-original        port-original
+CompCert.Cfrontend.Semantics                            port-original        port-original
+CompCert.Common.AST                                     compcert-lgpl-2.1+   common/AST.v
+CompCert.Common.Builtins                                compcert-lgpl-2.1+   common/Builtins0.v common/Builtins.v
+CompCert.Common.Errors                                  compcert-lgpl-2.1+   common/Errors.v
+CompCert.Common.Events                                  compcert-lgpl-2.1+   common/Events.v common/Determinism.v
+CompCert.Common.EventsBuiltinMemoryProof                compcert-lgpl-2.1+   inferred:common/Events.v
+CompCert.Common.EventsBuiltinPureProof                  compcert-lgpl-2.1+   inferred:common/Events.v
+CompCert.Common.EventsCallPropertiesProof               compcert-lgpl-2.1+   inferred:common/Events.v
+CompCert.Common.EventsDeterminacy                       compcert-lgpl-2.1+   common/Events.v
+CompCert.Common.EventsExtendsProof                      compcert-lgpl-2.1+   inferred:common/Events.v
+CompCert.Common.EventsMemoryProof                       compcert-lgpl-2.1+   inferred:common/Events.v
+CompCert.Common.EventsReadonlyProof                     compcert-lgpl-2.1+   inferred:common/Events.v
+CompCert.Common.EventsRel                               compcert-lgpl-2.1+   common/Events.v common/Determinism.v
+CompCert.Common.EventsRelProof                          compcert-lgpl-2.1+   inferred:common/Events.v
+CompCert.Common.Globalenvs                              compcert-lgpl-2.1+   common/Globalenvs.v
+CompCert.Common.GlobalenvsProof                         compcert-lgpl-2.1+   common/Globalenvs.v
+CompCert.Common.Memdata                                 compcert-lgpl-2.1+   common/Memdata.v
+CompCert.Common.MemdataProof                            compcert-lgpl-2.1+   inferred:common/Memdata.v
+CompCert.Common.Memory                                  compcert-lgpl-2.1+   common/Memory.v common/Memtype.v
+CompCert.Common.MemoryAlignmentProof                    compcert-lgpl-2.1+   inferred:common/Memory.v
+CompCert.Common.MemoryAllocProof                        compcert-lgpl-2.1+   inferred:common/Memory.v
+CompCert.Common.MemoryEmptyStore                        compcert-lgpl-2.1+   inferred:common/Memory.v
+CompCert.Common.MemoryExtendsProof                      compcert-lgpl-2.1+   common/Memory.v
+CompCert.Common.MemoryInjectProof                       compcert-lgpl-2.1+   inferred:common/Memory.v
+CompCert.Common.MemoryInjectStoreProof                  compcert-lgpl-2.1+   inferred:common/Memory.v
+CompCert.Common.MemoryInjectWfProof                     compcert-lgpl-2.1+   inferred:common/Memory.v
+CompCert.Common.MemoryProof                             compcert-lgpl-2.1+   inferred:common/Memory.v
+CompCert.Common.MemoryStoreProof                        compcert-lgpl-2.1+   inferred:common/Memory.v
+CompCert.Common.MemoryUnchangedLoadProof                compcert-lgpl-2.1+   inferred:common/Memory.v
+CompCert.Common.MemoryWf                                compcert-lgpl-2.1+   inferred:common/Memory.v
+CompCert.Common.Senv                                    compcert-lgpl-2.1+   inferred:common/Globalenvs.v
+CompCert.Common.SenvProof                               compcert-lgpl-2.1+   inferred:common/Globalenvs.v
+CompCert.Common.Smallstep                               compcert-lgpl-2.1+   common/Smallstep.v
+CompCert.Common.SmallstepDeterminacy                    compcert-lgpl-2.1+   common/Smallstep.v
+CompCert.Common.Values                                  compcert-lgpl-2.1+   common/Values.v
+CompCert.Common.ValuesArithmeticRettypeProof            compcert-lgpl-2.1+   inferred:common/Values.v
+CompCert.Common.ValuesLessdef                           compcert-lgpl-2.1+   inferred:common/Values.v
+CompCert.Common.ValuesProof                             compcert-lgpl-2.1+   common/Values.v
+CompCert.Driver.Load                                    port-original        port:tools/ExportSexp.ml
+CompCert.Driver.Sexp                                    port-original        port-original
+CompCert.Lib.Archi                                      compcert-lgpl-2.1+   x86_64/Archi.v
+CompCert.Lib.Coqlib                                     compcert-lgpl-2.1+   inferred:lib/Coqlib.v
+CompCert.Lib.Floats                                     compcert-lgpl-2.1+   lib/Floats.v
+CompCert.Lib.Integers                                   compcert-lgpl-2.1+   lib/Integers.v
+CompCert.Lib.Maps                                       compcert-lgpl-2.1+   lib/Maps.v
+CompCert.Lib.MapsElementsProof                          compcert-lgpl-2.1+   inferred:lib/Maps.v
+CompCert.Lib.MapsProof                                  compcert-lgpl-2.1+   lib/Maps.v

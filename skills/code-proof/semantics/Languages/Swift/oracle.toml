@@ -1,0 +1,34 @@
+# The compiler the Swift rules must agree with. Pinned: Swift 6.4.0
+# (swift-6.4.0-RELEASE), the ubi9 x86_64 Linux tarball. A local run names the
+# toolchain with $LEANSEM_SWIFT (the directory holding usr/; default: the one of
+# the swiftc on PATH); the oracle and the frontend check `swiftc --version` and the sha256 of the binaries below. CI
+# downloads `tarball` and checks `tarball_sha256`.
+implementation = "Swift (swiftlang compiler)"
+version = "6.4.0"
+version_string = "Swift version 6.4 (swift-6.4-RELEASE)"
+target = "x86_64-unknown-linux-gnu"
+upstream_repo = "swiftlang/swift"
+upstream_tag = "swift-6.4.0-RELEASE"
+upstream_commit = "b8189d766d86ad7fc8106787d6ce9e402f38dd72"
+tarball = "https://download.swift.org/swift-6.4.0-release/ubi9/swift-6.4.0-RELEASE/swift-6.4.0-RELEASE-ubi9.tar.gz"
+tarball_sha256 = "6251fd902b4bb052e955d6bef9e89031f66cfc074b81887a63af805055ba7858"
+binaries_sha256 = { "usr/bin/swift-frontend" = "352743d9a13b9eb87f96f376a2051f47933e3c9d50d20dfdb5d94b30ceb981fa", "usr/bin/swift-driver" = "1e8220021cb2d21bf3a92f644e865b6eb9acbf79b5978914df2d59b3c494e671", "usr/bin/swift-demangle" = "80ee7d7e978cdce6f62423e8eb2d17b6c6ed25998fe91ec2ca65c4c84e5c1bb9", "usr/lib/swift/linux/libswiftCore.so" = "a89c71fc14e4af3da463b588086b50041383d88b19977b3e3d6f1af8ab03471b" }
+# Meaning-changing modes: -Onone ONLY (-O drops assert and its condition's
+# side effects; -Ounchecked removes overflow and bounds checks), Swift 6 language
+# mode, module name main. Every build is a full build (exit 0) before the AST
+# dump: -typecheck and -dump-ast accept programs the build rejects.
+compiler_flags = ["-Onone", "-swift-version", "6", "-module-name", "main"]
+# The whole environment of the compiler and of every program run: nothing
+# inherited. PATH names only the system linker's directories (swiftc links with
+# the system ld). SWIFT_BACKTRACE=enable=no: no backtracer; a trap still prints a
+# stack trace with varying addresses, so outcomes are compared normalised (a trap
+# is EXC trap, never raw stderr).
+env = { LC_ALL = "C", TZ = "UTC", PATH = "/usr/bin:/bin", SWIFT_BACKTRACE = "enable=no" }
+# The AST node kinds of the pinned compiler (include/swift/AST/{Expr,Stmt,Decl,
+# Pattern}Nodes.def at upstream_commit): Frontend/FEATURES.md classifies them;
+# Conformance/features_test.py fetches these files (or reads $LEANSEM_SWIFT_SRC)
+# and checks their sha256 here before listing their nodes.
+node_defs_sha256 = { "include/swift/AST/ExprNodes.def" = "0b55b573af92bc5860f8451f5d9ac1747d8b1608d00aafd3083da7a6d5d455d8", "include/swift/AST/StmtNodes.def" = "b106ddc17455646d89a1b19c2fc96a92c161c03476a0c5a85ac313d5fe0513f3", "include/swift/AST/DeclNodes.def" = "97eedf051e6ac387bdf1f3ed56f3a9597628b46614c7c82a59e0668f63b9bd31", "include/swift/AST/PatternNodes.def" = "c4be5175caa8b048e099a194e789f0ab3456bc79eb5ac24227aae7457abfbbed", "lib/AST/ASTDumper.cpp" = "976db8fc600cf31b1ad56eb6fe5f802843e5e2bef905d3e9a91f1309a41932b6" }
+# The trusted suite (not run by the first slice): Swift's test/Interpreter, not
+# pinned yet.
+suite_path = "test/Interpreter"

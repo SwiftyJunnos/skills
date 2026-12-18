@@ -1,0 +1,27 @@
+// mul.rn.f32 is never contracted: the product is rounded before the add or sub that uses
+// it. With a = 1 + 2^-12, a * a - 1 and 1 - a * a are 2^-11 and -2^-11, rounded twice; a
+// fused result (2^-11 + 2^-24) would be a divergence. The interpreter makes no choice here.
+// lhl-launch: grid=1 block=1
+// lhl-buf: out 16 fill=0xAAAAAAAA fmt=f32*4
+// lhl-param: buf out
+.version 8.8
+.target sm_103a
+.address_size 64
+
+.visible .entry k(
+	.param .u64 k_param_0
+)
+{
+	.reg .b32 %r<8>;
+	.reg .b64 %rd<2>;
+
+	ld.param.u64 %rd1, [k_param_0];
+	mov.b32 %r1, 0f3F800800;
+	mul.rn.f32 %r2, %r1, %r1;
+	add.f32 %r3, %r2, 0fBF800000;
+	mul.rn.f32 %r4, %r1, %r1;
+	sub.f32 %r5, 0f3F800000, %r4;
+	st.global.b32 [%rd1+0], %r3;
+	st.global.b32 [%rd1+4], %r5;
+	ret;
+}

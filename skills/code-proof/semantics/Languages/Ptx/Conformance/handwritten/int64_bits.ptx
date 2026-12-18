@@ -1,0 +1,68 @@
+// 64-bit and.b64, xor.b64 and mad.lo.s64 (wrapping), setp.eq.b64, setp.ne.b64 and the
+// unsigned setp.ge.u64, and mov.b64 {lo, hi} unpacking, with `_` for either half.
+// lhl-launch: grid=1 block=1
+// lhl-buf: out 80 fill=0xAAAAAAAA
+// lhl-param: buf out
+.version 8.8
+.target sm_103a
+.address_size 64
+
+.visible .entry k(
+	.param .u64 k_param_0
+)
+{
+	.reg .pred %p<10>;
+	.reg .b32 %r<64>;
+	.reg .b64 %rd<16>;
+
+	ld.param.u64 %rd1, [k_param_0];
+	mov.b64 %rd2, 0x123456789ABCDEF7;
+	mov.b64 %rd3, -6148914691236517206;
+	mov.b64 %rd4, 0;
+	and.b64 %rd10, %rd2, -16;
+	and.b64 %rd11, %rd2, 4;
+	xor.b64 %rd12, %rd2, %rd3;
+	mad.lo.s64 %rd13, %rd2, 96, %rd3;
+	mad.lo.s64 %rd14, %rd3, 10752, %rd2;
+	mov.b64 {%r20, %r21}, %rd10;
+	st.global.b32 [%rd1+0], %r20;
+	st.global.b32 [%rd1+4], %r21;
+	mov.b64 {%r22, %r23}, %rd11;
+	st.global.b32 [%rd1+8], %r22;
+	st.global.b32 [%rd1+12], %r23;
+	mov.b64 {%r24, %r25}, %rd12;
+	st.global.b32 [%rd1+16], %r24;
+	st.global.b32 [%rd1+20], %r25;
+	mov.b64 {%r26, %r27}, %rd13;
+	st.global.b32 [%rd1+24], %r26;
+	st.global.b32 [%rd1+28], %r27;
+	mov.b64 {%r28, %r29}, %rd14;
+	st.global.b32 [%rd1+32], %r28;
+	st.global.b32 [%rd1+36], %r29;
+	mov.b64 {_, %r40}, %rd2;
+	st.global.b32 [%rd1+40], %r40;
+	mov.b64 {%r41, _}, %rd2;
+	st.global.b32 [%rd1+44], %r41;
+	setp.eq.b64 %p1, %rd4, 0;
+	selp.b32 %r50, 1, 0, %p1;
+	st.global.b32 [%rd1+48], %r50;
+	setp.eq.b64 %p2, %rd2, 0;
+	selp.b32 %r51, 1, 0, %p2;
+	st.global.b32 [%rd1+52], %r51;
+	setp.ne.b64 %p3, %rd2, 0;
+	selp.b32 %r52, 1, 0, %p3;
+	st.global.b32 [%rd1+56], %r52;
+	setp.ne.b64 %p4, %rd4, 0;
+	selp.b32 %r53, 1, 0, %p4;
+	st.global.b32 [%rd1+60], %r53;
+	setp.ge.u64 %p5, %rd3, %rd2;
+	selp.b32 %r54, 1, 0, %p5;
+	st.global.b32 [%rd1+64], %r54;
+	setp.ge.u64 %p6, %rd2, %rd3;
+	selp.b32 %r55, 1, 0, %p6;
+	st.global.b32 [%rd1+68], %r55;
+	setp.ge.u64 %p7, %rd2, %rd2;
+	selp.b32 %r56, 1, 0, %p7;
+	st.global.b32 [%rd1+72], %r56;
+	ret;
+}

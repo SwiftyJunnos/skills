@@ -1,0 +1,36 @@
+# The compiler and runtime the Java rules must agree with. Pinned: Eclipse Adoptium
+# Temurin OpenJDK 25.0.4.1+1 (LTS), linux x64 HotSpot build. A local run names the JDK
+# with $LEANSEM_JDK (its home directory; default: the JDK of the java on PATH); the oracle and the frontend check its
+# `release` file against `release` below and the binaries' sha256 against
+# `java_sha256`/`modules_sha256`. CI downloads `tarball` and checks `tarball_sha256`.
+implementation = "Temurin OpenJDK"
+version = "25.0.4.1"
+builds = ["25.0.4.1+1-LTS"]
+implementor = "Eclipse Adoptium"
+release = { IMPLEMENTOR = "Eclipse Adoptium", IMPLEMENTOR_VERSION = "Temurin-25.0.4.1+1", JAVA_RUNTIME_VERSION = "25.0.4.1+1-LTS", SOURCE = ".:git:520406d87195" }
+upstream_repo = "openjdk/jdk25u"
+upstream_tag = "jdk-25.0.4.1-ga"
+upstream_tag_object = "598c9b864328adc4ce1049ea70b2e4b14cc5a051"
+upstream_commit = "7b65d74bcbd7c3a0b4c1f5c5bd85e64aa2e51b4a"
+build_source_repo = "https://github.com/adoptium/jdk25u.git"
+build_source_commit = "520406d87195"
+target = "x86_64-linux"
+tarball = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.4.1%2B1/OpenJDK25U-jdk_x64_linux_hotspot_25.0.4.1_1.tar.gz"
+tarball_sha256 = "dbb698396d478e7fa2b1e50f4103324b2a99b90569ee27c33f2261f9215cf41e"
+java_sha256 = "7380ce48ed5013735d2c8414db54adb8f981e7933ff594bd36f3baccddaafba3"
+modules_sha256 = "6b11db4c84e8ac3b9500397753e02ad03450e904fa8656eb8fd2a2197e536b57"
+language_release = "25"
+# Meaning-changing modes: compile with --release 25 and no annotation processing,
+# no preview features. Run with assertions on (upstream's JTREG_ASSERT: -ea -esa)
+# and the Integer box cache at its default bound (127), so a program cannot change
+# it through the environment. The slice rejects == on boxes anyway.
+compiler_flags = ["--release", "25", "-proc:none"]
+runtime_flags = ["-ea", "-esa", "-XX:AutoBoxCacheMax=127"]
+# The oracle's whole environment: nothing inherited. The launcher variables
+# JAVA_TOOL_OPTIONS, JDK_JAVA_OPTIONS and _JAVA_OPTIONS change flags (env_unset
+# below); the oracle refuses -Djava.lang.Integer.IntegerCache.high.
+env = { LC_ALL = "C", TZ = "UTC" }
+env_unset = ["JAVA_TOOL_OPTIONS", "JDK_JAVA_OPTIONS", "_JAVA_OPTIONS"]
+# The trusted suite (not run by the first slice, not yet in corpora/manifest.toml): jtreg 8+2
+# over test/langtools/tools/javac and test/jdk/java/util/{ArrayList,List,Collections}.
+jtreg = "8+2"

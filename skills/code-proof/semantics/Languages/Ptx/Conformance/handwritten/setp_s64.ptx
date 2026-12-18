@@ -1,0 +1,33 @@
+// Signed 64-bit comparison (`setp.le.s64`): -1 <= 0 holds (it would not unsigned),
+// 5 <= -3 does not (it would unsigned), and -3 <= -3 holds; selp records each predicate.
+// lhl-launch: grid=1 block=1
+// lhl-buf: out 16 fill=0xAAAAAAAA
+// lhl-param: buf out
+.version 8.8
+.target sm_103a
+.address_size 64
+
+.visible .entry k(
+	.param .u64 k_param_0
+)
+{
+	.reg .pred %p<4>;
+	.reg .b32 %r<4>;
+	.reg .b64 %rd<6>;
+
+	ld.param.u64 %rd1, [k_param_0];
+	mov.b64 %rd2, -1;
+	mov.b64 %rd3, 0;
+	mov.b64 %rd4, 5;
+	mov.b64 %rd5, -3;
+	setp.le.s64 %p1, %rd2, %rd3;
+	selp.b32 %r1, 1, 0, %p1;
+	setp.le.s64 %p2, %rd4, %rd5;
+	selp.b32 %r2, 1, 0, %p2;
+	setp.le.s64 %p3, %rd5, %rd5;
+	selp.b32 %r3, 1, 0, %p3;
+	st.global.b32 [%rd1+0], %r1;
+	st.global.b32 [%rd1+4], %r2;
+	st.global.b32 [%rd1+8], %r3;
+	ret;
+}

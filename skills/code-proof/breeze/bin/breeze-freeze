@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Print the hash a breeze-lane run records in LEDGER.md before its first
+# proof attempt: everything from the top of Verify.lean (imports, `open`s, any
+# helper) through the end of the `## Specification` section. A different hash
+# later means the claim changed after the fact; the report must say so and why.
+# One implementation and launcher, shared with the checker: `breeze_check.py --freeze`.
+# Requires python3 (3.11 or newer); standard library only, no downloads.
+set -euo pipefail
+f=${1:?usage: breeze-freeze Verify.lean}
+command -v python3 >/dev/null || {
+  echo "breeze-freeze: python3 (3.11 or newer) not found on PATH" >&2
+  exit 1
+}
+exec python3 "$(dirname "$0")/breeze_check.py" --freeze "$f"

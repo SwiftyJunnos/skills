@@ -1,0 +1,2 @@
+// expect-reject: more than 32 parameters
+fun f(p0: Long, p1: Long, p2: Long, p3: Long, p4: Long, p5: Long, p6: Long, p7: Long, p8: Long, p9: Long, p10: Long, p11: Long, p12: Long, p13: Long, p14: Long, p15: Long, p16: Long, p17: Long, p18: Long, p19: Long, p20: Long, p21: Long, p22: Long, p23: Long, p24: Long, p25: Long, p26: Long, p27: Long, p28: Long, p29: Long, p30: Long, p31: Long, p32: Long): Long = p0

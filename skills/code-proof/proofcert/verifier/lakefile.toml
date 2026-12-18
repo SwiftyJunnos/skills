@@ -1,0 +1,13 @@
+name = "compcertlean-verifier"
+version = "0.1.0"
+defaultTargets = ["SafeCompCert"]
+
+# The release package of the verifier (README.md). Lean core and the port subset only.
+[[require]]
+name = "compcertlean"
+path = "../compcert-port"
+
+[[lean_lib]]
+name = "SafeCompCert"
+roots = ["Release"]
+globs = ["Release", "SafeCompCert.+"]

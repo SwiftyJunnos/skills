@@ -4,3 +4,10 @@ skills/team-setup/
 skills/team-work/
 rules/work-records.md
 /skills/synced/
+# Local mirror of proprietary Codex Capture plugin skills (do not commit to public repo)
+skills/cirro-setup/
+skills/capture-screenshot/
+skills/capture-demo-video/
+skills/create-demo-video/
+skills/plan-demo/
+skills/share-demo-video/

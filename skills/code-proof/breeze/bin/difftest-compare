@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# Two-sided comparison for a native-run check (difftest/run.sh).
+#   difftest-compare LABEL NATIVE LEAN TOTAL [NOTE]
+# NATIVE and LEAN hold `[input] => result` lines; TOTAL counts input occurrences.
+# TOTAL is a decimal integer from 0 through 9007199254740991 (2^53 - 1).
+# Each occurrence needs a result on both sides. Repeated inputs require matching
+# multiplicities, and the total must be exact. TOTAL cannot check expected keys.
+# Exit 0 for exact agreement, 1 for disagreement, or 2 for failed runs, a
+# count mismatch without disagreement, or invalid TOTAL.
+set -uo pipefail
+label=$1 native=$2 lean=$3 total=${4:-} note=${5:-}
+# Keep the count exact in awk. Limit the digit count before Bash arithmetic,
+# and strip leading zeros so Bash cannot interpret decimal counts as octal.
+max_total=9007199254740991
+if ! [[ $total =~ ^0*([1-9][0-9]{0,15}|0)$ ]] || ((BASH_REMATCH[1] > max_total)); then
+  printf 'difftest %s: TOTAL must be a decimal integer from 0 through %s\n' "$label" "$max_total" >&2
+  exit 2
+fi
+total=${BASH_REMATCH[1]}
+for f in "$native" "$lean"; do
+  if [[ ! -f $f || ! -r $f ]]; then
+    printf 'difftest %s: cannot read %s\n' "$label" "$f" >&2
+    exit 2
+  fi
+done
+res=$(awk -v total="$total" '
+  function side(file, s,   line, k, v, i) {
+    while ((getline line < file) > 0) {
+      i = index(line, "] => "); k = line; v = ""
+      if (i > 0) { k = substr(line, 1, i); v = substr(line, i + 5) }
+      if (substr(k, 1, 1) != "[" || i == 0 || v ~ /^[[:space:]]*$/) k = "?" line   # invalid record
+      seen[k] = 1; n[s, k]++; r[s, k, n[s, k]] = v
+    }
+    close(file)
+  }
+  BEGIN {
+    side(ARGV[1], "N"); side(ARGV[2], "L")
+    for (k in seen) {
+      m = n["N", k]
+      if (m == n["L", k] && m > 0 && substr(k, 1, 1) != "?") {   # repeated inputs repeat on both sides
+        same = 1; nr = ""; lr = ""   # compare occurrence by occurrence: no delimiter can collide
+        for (j = 1; j <= m; j++) {
+          if (r["N", k, j] != r["L", k, j]) same = 0
+          nr = nr "," r["N", k, j]; lr = lr "," r["L", k, j]
+        }
+        if (same) ok += m
+        else { bad += m; print "  disagree " k "] native" nr " lean" lr > "/dev/stderr" }
+      } else {
+        fail += (m > n["L", k] ? m : n["L", k])
+        print "  failed to run " k " (native lines " n["N", k] ", lean lines " n["L", k] ")" > "/dev/stderr"
+      }
+    }
+    # Count occurrences, including unpaired/invalid rows, before adding missing ones.
+    observed = ok + bad + fail
+    if (observed != total)
+      printf "  count mismatch: expected %.0f input occurrences, observed %.0f\n", total, observed > "/dev/stderr"
+    if (observed < total) fail += total - observed
+    excess = observed > total ? observed - total : 0
+    status = bad ? 1 : (fail || observed != total ? 2 : 0)
+    printf "%d %.0f %.0f %.0f %.0f %.0f\n", status, ok, bad, fail, excess, observed
+  }
+' "$native" "$lean") || exit 2
+read -r status ok bad fail excess observed <<<"$res"
+coverage="of $total inputs"
+if [[ $excess != 0 ]]; then
+  coverage="across $observed observed occurrences ($excess excess; expected $total inputs)"
+fi
+echo "difftest $label: $ok agreed, $bad disagreed, $fail failed to run, $coverage${note:+ ($note)}"
+exit "$status"

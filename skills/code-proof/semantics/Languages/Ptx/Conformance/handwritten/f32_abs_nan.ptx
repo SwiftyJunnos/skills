@@ -1,0 +1,124 @@
+// abs.f32 (signs, -0, a subnormal, infinities, NaN), cvt.rn.bf16.f32 (ties to even,
+// rounding up, overflow to +inf, subnormals, NaN) and setp.nan.f32. NaN results are
+// compared up to NaN-ness (`fmt=`).
+// lhl-launch: grid=1 block=1
+// lhl-buf: in 48 words=0xbf800000,0x80000000,0x80000001,0xff800000,0xffc00000,0x3f808000,0x3f818000,0x7f7fffff,0x007fffff,0x80008000,0x7f800001,0x3f800000
+// lhl-buf: abs 48 fill=0xAAAAAAAA fmt=f32*12
+// lhl-buf: bf 32 fill=0xAAAAAAAA fmt=bf16x2*6
+// lhl-buf: nan 32 fill=0xAAAAAAAA
+// lhl-param: buf in
+// lhl-param: buf abs
+// lhl-param: buf bf
+// lhl-param: buf nan
+.version 8.8
+.target sm_103a
+.address_size 64
+
+.visible .entry k(
+	.param .u64 k_param_0,
+	.param .u64 k_param_1,
+	.param .u64 k_param_2,
+	.param .u64 k_param_3
+)
+{
+	.reg .pred %p<8>;
+	.reg .b16 %rs<16>;
+	.reg .b32 %r<72>;
+	.reg .b64 %rd<40>;
+
+	ld.param.u64 %rd1, [k_param_0];
+	ld.param.u64 %rd2, [k_param_1];
+	ld.param.u64 %rd3, [k_param_2];
+	ld.param.u64 %rd4, [k_param_3];
+	add.s64 %rd20, %rd1, 0;
+	ld.global.b32 %r1, [%rd20];
+	abs.f32 %r20, %r1;
+	st.global.b32 [%rd2+0], %r20;
+	cvt.rn.bf16.f32 %rs1, %r1;
+	add.s64 %rd21, %rd1, 4;
+	ld.global.b32 %r2, [%rd21];
+	abs.f32 %r21, %r2;
+	st.global.b32 [%rd2+4], %r21;
+	cvt.rn.bf16.f32 %rs2, %r2;
+	add.s64 %rd22, %rd1, 8;
+	ld.global.b32 %r3, [%rd22];
+	abs.f32 %r22, %r3;
+	st.global.b32 [%rd2+8], %r22;
+	cvt.rn.bf16.f32 %rs3, %r3;
+	add.s64 %rd23, %rd1, 12;
+	ld.global.b32 %r4, [%rd23];
+	abs.f32 %r23, %r4;
+	st.global.b32 [%rd2+12], %r23;
+	cvt.rn.bf16.f32 %rs4, %r4;
+	add.s64 %rd24, %rd1, 16;
+	ld.global.b32 %r5, [%rd24];
+	abs.f32 %r24, %r5;
+	st.global.b32 [%rd2+16], %r24;
+	cvt.rn.bf16.f32 %rs5, %r5;
+	add.s64 %rd25, %rd1, 20;
+	ld.global.b32 %r6, [%rd25];
+	abs.f32 %r25, %r6;
+	st.global.b32 [%rd2+20], %r25;
+	cvt.rn.bf16.f32 %rs6, %r6;
+	add.s64 %rd26, %rd1, 24;
+	ld.global.b32 %r7, [%rd26];
+	abs.f32 %r26, %r7;
+	st.global.b32 [%rd2+24], %r26;
+	cvt.rn.bf16.f32 %rs7, %r7;
+	add.s64 %rd27, %rd1, 28;
+	ld.global.b32 %r8, [%rd27];
+	abs.f32 %r27, %r8;
+	st.global.b32 [%rd2+28], %r27;
+	cvt.rn.bf16.f32 %rs8, %r8;
+	add.s64 %rd28, %rd1, 32;
+	ld.global.b32 %r9, [%rd28];
+	abs.f32 %r28, %r9;
+	st.global.b32 [%rd2+32], %r28;
+	cvt.rn.bf16.f32 %rs9, %r9;
+	add.s64 %rd29, %rd1, 36;
+	ld.global.b32 %r10, [%rd29];
+	abs.f32 %r29, %r10;
+	st.global.b32 [%rd2+36], %r29;
+	cvt.rn.bf16.f32 %rs10, %r10;
+	add.s64 %rd30, %rd1, 40;
+	ld.global.b32 %r11, [%rd30];
+	abs.f32 %r30, %r11;
+	st.global.b32 [%rd2+40], %r30;
+	cvt.rn.bf16.f32 %rs11, %r11;
+	add.s64 %rd31, %rd1, 44;
+	ld.global.b32 %r12, [%rd31];
+	abs.f32 %r31, %r12;
+	st.global.b32 [%rd2+44], %r31;
+	cvt.rn.bf16.f32 %rs12, %r12;
+	mov.b32 %r40, {%rs1, %rs2};
+	st.global.b32 [%rd3+0], %r40;
+	mov.b32 %r42, {%rs3, %rs4};
+	st.global.b32 [%rd3+4], %r42;
+	mov.b32 %r44, {%rs5, %rs6};
+	st.global.b32 [%rd3+8], %r44;
+	mov.b32 %r46, {%rs7, %rs8};
+	st.global.b32 [%rd3+12], %r46;
+	mov.b32 %r48, {%rs9, %rs10};
+	st.global.b32 [%rd3+16], %r48;
+	mov.b32 %r50, {%rs11, %rs12};
+	st.global.b32 [%rd3+20], %r50;
+	setp.nan.f32 %p1, %r5, %r12;
+	selp.b32 %r60, 1, 0, %p1;
+	st.global.b32 [%rd4+0], %r60;
+	setp.nan.f32 %p2, %r12, %r5;
+	selp.b32 %r61, 1, 0, %p2;
+	st.global.b32 [%rd4+4], %r61;
+	setp.nan.f32 %p3, %r4, %r12;
+	selp.b32 %r62, 1, 0, %p3;
+	st.global.b32 [%rd4+8], %r62;
+	setp.nan.f32 %p4, %r12, %r12;
+	selp.b32 %r63, 1, 0, %p4;
+	st.global.b32 [%rd4+12], %r63;
+	setp.nan.f32 %p5, %r11, %r1;
+	selp.b32 %r64, 1, 0, %p5;
+	st.global.b32 [%rd4+16], %r64;
+	setp.nan.f32 %p6, %r5, %r11;
+	selp.b32 %r65, 1, 0, %p6;
+	st.global.b32 [%rd4+20], %r65;
+	ret;
+}

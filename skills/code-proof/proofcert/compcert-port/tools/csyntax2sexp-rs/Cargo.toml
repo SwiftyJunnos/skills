@@ -1,0 +1,13 @@
+[package]
+name = "csyntax2sexp-rs"
+version = "0.1.0"
+edition = "2021"
+license = "LGPL-2.1-or-later"
+description = "Rust port of csyntax2sexp-lgpl: C file -> CompCert C (Csyntax) program as an s-expression (CompCert 3.17 front end, LGPL subset)"
+
+[[bin]]
+name = "csyntax2sexp-rs"
+path = "src/main.rs"
+
+[profile.release]
+debug = false

@@ -1,0 +1,26 @@
+Release package of the proofcert verifier core.
+
+Which licence covers which file:
+
+- compcert-port/: the GNU Lesser General Public License, version 2.1 or (at your option) any later version
+  (compcert-port/COPYING.LGPL-2.1, compcert-port/NOTICE), solely: the INRIA Non-Commercial License Agreement named in
+  CompCert's notices does not apply. They are translations of LGPL-dual files of CompCert 3.17, modules written for
+  the port, and the Rust C -> s-expression exporter (`compcert-port/tools/csyntax2sexp-rs/`).
+- Everything else: the Apache License, Version 2.0 (LICENSE), except the third-party material below and the 6 verifier modules
+  that translate statements and proofs of LGPL-dual CompCert 3.17 files: like every CompCert-related file
+  of this package, they are distributed solely under LGPL-2.1-or-later (compcert-port/COPYING.LGPL-2.1);
+  the INRIA Non-Commercial License Agreement named in their original notices does not apply (each
+  begins with those notices and a dated modification notice):
+  - verifier/SafeCompCert/CsemDirect/Bigstep/Contexts.lean (CompCert 3.17 cfrontend/Cstrategy.v)
+  - verifier/SafeCompCert/CsemDirect/Bigstep/Defs.lean (CompCert 3.17 cfrontend/Cstrategy.v)
+  - verifier/SafeCompCert/CsemDirect/Bigstep/Program.lean (CompCert 3.17 cfrontend/Cstrategy.v)
+  - verifier/SafeCompCert/CsemDirect/Bigstep/ToSteps.lean (CompCert 3.17 cfrontend/Cstrategy.v)
+  - verifier/SafeCompCert/CsemDirect/Mem/LoadBytes.lean (CompCert 3.17 common/Memory.v)
+  - verifier/SafeCompCert/InitMemFast.lean (CompCert 3.17 common/Globalenvs.v)
+
+Copyright (c) 2026 Meta Platforms, Inc. and affiliates, for our own files (each file's header gives its years).
+
+Third-party material:
+
+- The package needs Lean 4 (the toolchain of `verifier/lean-toolchain`, Apache License, Version 2.0) to be built; it does
+  not contain it.

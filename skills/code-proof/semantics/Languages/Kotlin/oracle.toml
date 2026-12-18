@@ -1,0 +1,49 @@
+# The compiler and runtime the Kotlin rules must agree with. Pinned: JetBrains Kotlin
+# compiler 2.4.21 (K2, JVM backend) on Eclipse Adoptium Temurin OpenJDK 25.0.4.1+1
+# (LTS). A local run names the compiler distribution with $LEANSEM_KOTLINC (default:
+# the one of the kotlinc on PATH) and the JDK home with $LEANSEM_JDK (default: the JDK
+# of the java on PATH); the oracle and the frontend check
+# build.txt and the sha256 of the jars below, and the JDK's `release` file and
+# binaries. CI downloads both archives and checks their sha256.
+implementation = "Kotlin/JVM (JetBrains compiler)"
+version = "2.4.21"
+upstream_repo = "JetBrains/kotlin"
+upstream_tag = "v2.4.21"
+upstream_commit = "9180ce6a7a7d3627f88b424717583f28ddca052d"
+target = "jvm-25-linux-x86_64"
+language_version = "2.4"
+api_version = "2.4"
+compiler_zip = "https://github.com/JetBrains/kotlin/releases/download/v2.4.21/kotlin-compiler-2.4.21.zip"
+compiler_zip_sha256 = "7cc140e76daf416a0424a5557f99afd7ca89ebd463ea1101261e3e01c33e75cd"
+build_txt = "2.4.21"
+# The jars of the distribution the oracle and the frontend use.
+jars_sha256 = { "lib/kotlin-compiler.jar" = "dc96436fac5160a39a071f3b82d7683f2912bbbf19fe7e26be66533c045a824e", "lib/kotlin-stdlib.jar" = "bd8250210584cb659847dce9cda660f8e9906e5def7fbebcea93dc6dcb6a88a3", "lib/kotlin-test.jar" = "4b43f419bf41a9ede07094652db97b5034984a8cdc642f3c5b2bfd4767f6e365" }
+# Meaning-changing modes: -Xassertions=jvm, and the program always runs
+# under `java -ea` (upstream JvmBoxRunner.kt:270), never the `kotlin` runner. No
+# preview or experimental language flags; no compiler plugin other than the
+# frontend's read-only FIR dumper (Frontend/FirDump.kt, not used by the oracle).
+# Ordinary Int/Long arithmetic wraps (JVM iadd/ladd); there is no overflow-check flag.
+compiler_flags = ["-language-version", "2.4", "-api-version", "2.4", "-jvm-target", "25", "-Xassertions=jvm"]
+runtime_flags = ["-ea"]
+runtime_classpath = ["lib/kotlin-stdlib.jar", "lib/kotlin-test.jar"]
+# The JVM the compiler and the program run on.
+jvm_implementation = "Eclipse Adoptium Temurin"
+jvm_version = "25.0.4.1+1-LTS"
+jdk_release = { IMPLEMENTOR = "Eclipse Adoptium", IMPLEMENTOR_VERSION = "Temurin-25.0.4.1+1", JAVA_RUNTIME_VERSION = "25.0.4.1+1-LTS", SOURCE = ".:git:520406d87195" }
+jdk_tarball = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.4.1%2B1/OpenJDK25U-jdk_x64_linux_hotspot_25.0.4.1_1.tar.gz"
+jdk_tarball_sha256 = "dbb698396d478e7fa2b1e50f4103324b2a99b90569ee27c33f2261f9215cf41e"
+java_sha256 = "7380ce48ed5013735d2c8414db54adb8f981e7933ff594bd36f3baccddaafba3"
+modules_sha256 = "6b11db4c84e8ac3b9500397753e02ad03450e904fa8656eb8fd2a2197e536b57"
+# The compiler's own JVM: the kotlinc launcher's flags for JDK >= 24 and its heap.
+compiler_jvm_flags = ["-Xmx1g", "-Xss16m", "--enable-native-access=ALL-UNNAMED", "--sun-misc-unsafe-memory-access=allow"]
+# The whole environment of every JVM the oracle and the frontend start: nothing
+# inherited. JAVA_TOOL_OPTIONS, JDK_JAVA_OPTIONS and _JAVA_OPTIONS change JVM flags;
+# JAVA_OPTS, KOTLIN_HOME, KOTLIN_COMPILER and KOTLIN_RUNNER change the launcher
+# (the oracle calls java directly, never the launcher scripts).
+env = { LC_ALL = "C", TZ = "UTC" }
+env_unset = ["JAVA_TOOL_OPTIONS", "JDK_JAVA_OPTIONS", "_JAVA_OPTIONS", "JAVA_OPTS", "KOTLIN_HOME", "KOTLIN_COMPILER", "KOTLIN_RUNNER"]
+# The trusted suite (not run by the first slice, not yet in corpora/manifest.toml):
+# compiler/testData/codegen/box at upstream_commit, box() == "OK", excluding tests
+# with a LANGUAGE: directive, a non-JVM TARGET_BACKEND, IGNORE_BACKEND*: JVM, a
+# JVM_TARGET other than 25, ASSERTIONS_MODE or ENABLE_JVM_PREVIEW.
+suite_path = "compiler/testData/codegen/box"
