@@ -11,12 +11,14 @@
     "fx",
     "gemini-cli",
     "github-copilot",
+    "goose",
     "kilo",
     "kimi-code-cli",
     "opencode",
     "pi",
     "warp",
     "zed",
+    "zencoder",
     "grok"
   ],
   "skills": {
@@ -60,16 +62,6 @@
       "sourceUrl": "https://github.com/emilkowalski/skills.git",
       "updatedAt": "2026-12-08T22:32:29.168Z"
     },
-    "animation-performance": {
-      "commit": "fba220cc17cf5699e925e6b7eac006c36eed0d00",
-      "installedAt": "2026-12-08T22:15:30.898Z",
-      "skillFolderHash": "70a3674a7db0ef9a27fc5e4eb2f9afc70ad2f0d8",
-      "skillPath": "skills/animation-performance/SKILL.md",
-      "source": "emilkowalski/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/emilkowalski/skills.git",
-      "updatedAt": "2026-12-08T22:32:29.170Z"
-    },
     "animation-vocabulary": {
       "commit": "fba220cc17cf5699e925e6b7eac006c36eed0d00",
       "installedAt": "2026-08-31T00:52:50.903Z",
@@ -79,26 +71,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/emilkowalski/skills.git",
       "updatedAt": "2026-12-08T22:32:29.171Z"
-    },
-    "break-ui": {
-      "commit": "fba220cc17cf5699e925e6b7eac006c36eed0d00",
-      "installedAt": "2026-12-08T22:15:31.040Z",
-      "skillFolderHash": "3366af548a363c2012e53503cbcf718dc07f047f",
-      "skillPath": "skills/break-ui/SKILL.md",
-      "source": "emilkowalski/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/emilkowalski/skills.git",
-      "updatedAt": "2026-12-08T22:32:29.171Z"
-    },
-    "bro": {
-      "commit": "faa9c56d0f8034ef75948c7f0dc411ff2d950251",
-      "installedAt": "2026-08-21T04:26:29.834Z",
-      "skillFolderHash": "53c3b2c5dc11fe0ee4156468da27505df9239dc6",
-      "skillPath": "harness/pstack/claude-code/skills/bro/SKILL.md",
-      "source": "cursor/plugins",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/cursor/plugins.git",
-      "updatedAt": "2026-12-08T22:33:52.761Z"
     },
     "choreograph": {
       "commit": "fba220cc17cf5699e925e6b7eac006c36eed0d00",
@@ -158,16 +130,6 @@
       "sourceUrl": "https://github.com/SwiftyJunnos/skills.git",
       "updatedAt": "2026-08-21T04:26:29.837Z"
     },
-    "dogfood": {
-      "commit": "c2b61964cfee007d35edfcec4ef2873baaeea07a",
-      "installedAt": "2026-12-08T22:15:30.418Z",
-      "skillFolderHash": "16b41bd940da22836cdfa0a7452164b560ae111d",
-      "skillPath": "skills/dogfood/SKILL.md",
-      "source": "callstack/agent-device",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/callstack/agent-device.git",
-      "updatedAt": "2026-12-08T22:15:30.418Z"
-    },
     "domain-modeling": {
       "commit": "9169c92c5e536f285f006f878095963b4afc675e",
       "installedAt": "2026-08-21T04:26:29.838Z",
@@ -196,26 +158,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/emilkowalski/skills.git",
       "updatedAt": "2026-12-08T22:32:29.172Z"
-    },
-    "fix-layout-shift": {
-      "commit": "fba220cc17cf5699e925e6b7eac006c36eed0d00",
-      "installedAt": "2026-12-08T22:15:31.163Z",
-      "skillFolderHash": "baab44b7bdb40f6d551fc18e08ccaf787809a932",
-      "skillPath": "skills/fix-layout-shift/SKILL.md",
-      "source": "emilkowalski/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/emilkowalski/skills.git",
-      "updatedAt": "2026-12-08T22:32:29.173Z"
-    },
-    "gestures": {
-      "commit": "fba220cc17cf5699e925e6b7eac006c36eed0d00",
-      "installedAt": "2026-11-09T14:50:43.488Z",
-      "skillFolderHash": "5ba4049881b07f9781e2156ef311637f4b4b6daf",
-      "skillPath": "skills/gestures/SKILL.md",
-      "source": "emilkowalski/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/emilkowalski/skills.git",
-      "updatedAt": "2026-12-08T22:14:02.513Z"
     },
     "grill-me": {
       "installedAt": "2026-08-21T04:26:29.839Z",
@@ -294,16 +236,6 @@
       "sourceUrl": "https://github.com/epoko77-ai/im-not-ai.git",
       "updatedAt": "2026-12-08T22:14:02.480Z"
     },
-    "humanize-scan": {
-      "commit": "382d899021b4fa0d46b84d184292519a2969eeec",
-      "installedAt": "2026-12-08T22:15:33.951Z",
-      "skillFolderHash": "1ec6a266d263257fe697a2d24be709a06638eb6f",
-      "skillPath": "skills/humanize-scan/SKILL.md",
-      "source": "epoko77-ai/im-not-ai",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/epoko77-ai/im-not-ai.git",
-      "updatedAt": "2026-12-08T22:15:33.951Z"
-    },
     "improve-animations": {
       "installedAt": "2026-08-31T00:52:50.904Z",
       "skillFolderHash": "f5891a5e4a2b535d59daf89f763abe7ed29135e5",
@@ -312,16 +244,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/emilkowalski/skills.git",
       "updatedAt": "2026-11-16T05:17:43.760Z"
-    },
-    "interrupt-ui": {
-      "commit": "fba220cc17cf5699e925e6b7eac006c36eed0d00",
-      "installedAt": "2026-12-08T22:15:31.196Z",
-      "skillFolderHash": "30ad982d48913ddfe93bc47570ada1f5a14954db",
-      "skillPath": "skills/interrupt-ui/SKILL.md",
-      "source": "emilkowalski/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/emilkowalski/skills.git",
-      "updatedAt": "2026-12-08T22:32:29.174Z"
     },
     "pr": {
       "commit": "9169c92c5e536f285f006f878095963b4afc675e",
@@ -385,16 +307,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "updatedAt": "2026-12-08T22:15:32.434Z"
-    },
-    "teach": {
-      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
-      "installedAt": "2026-08-21T04:26:29.843Z",
-      "skillFolderHash": "d4df5a54aa4c4d5f105c0822446896f296d23867",
-      "skillPath": "skills/productivity/teach/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-12-08T22:13:57.745Z"
     },
     "unslop": {
       "installedAt": "2026-08-21T04:26:29.843Z",
