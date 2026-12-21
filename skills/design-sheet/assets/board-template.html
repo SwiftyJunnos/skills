@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI 디자인 시안 보드</title>
+<style>
+  /* ==========================================================================
+     PROJECT THEME OVERRIDES
+     Replace the variables below with the active project's design tokens.
+     Defaults provide a clean neutral fallback when no project theme exists.
+     ========================================================================== */
+  :root {
+    /* 1. Board chrome (adapt to project brand tone) */
+    --board-bg: #F2F3F7;
+    --board-title: #181920;
+    --board-border: rgba(15, 23, 42, 0.06);
+    --badge-bg: #E2E6F3;
+    --badge-fg: #262E4D;
+    --badge-shadow: 0 1px 4px rgba(15, 23, 42, 0.10);
+
+    /* 2. Split panel surfaces & labels */
+    --light-bg: #FFFFFF;
+    --dark-bg: #16171B;
+    --light-header-fg: #646978;
+    --dark-header-fg: #A1A6B5;
+    --light-divider: rgba(15, 23, 42, 0.08);
+    --dark-divider: rgba(255, 255, 255, 0.09);
+    --split-shadow: 0 2px 14px rgba(15, 23, 42, 0.05), 0 0 0 1px rgba(15, 23, 42, 0.04);
+
+    /* 3. Typography & radii */
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif;
+    --font-numeric: ui-rounded, "SF Pro Rounded", var(--font-sans);
+    --radius-board: 28px;
+    --radius-split: 26px;
+  }
+
+  /* 4. Semantic component tokens scoped to Light & Dark panes */
+  .mode-light {
+    --bg: var(--light-bg);
+    --card: #FFFFFF;
+    --elevated: #FFFFFF;
+    --input-bg: #F3F4F6;
+    --border: #E2E4EA;
+    --border-subtle: rgba(15, 23, 42, 0.08);
+    --text-primary: #111318;
+    --text-secondary: #4B5563;
+    --text-muted: #6B7280;
+    --accent: #3B82F6;
+    --accent-fg: #FFFFFF;
+    --accent-surface: #EFF6FF;
+    --accent-ink: #1D4ED8;
+    --success-text: #15803D;
+    --danger-text: #B91C1C;
+    --shadow-pill: 0 4px 16px rgba(15, 23, 42, 0.07), 0 0 0 1px rgba(15, 23, 42, 0.05);
+    --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(15, 23, 42, 0.05);
+    --seg-track: #F1F2F6;
+    --seg-active: #FFFFFF;
+    --seg-active-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    color: var(--text-primary);
+  }
+
+  .mode-dark {
+    --bg: var(--dark-bg);
+    --card: #24262D;
+    --elevated: #24262D;
+    --input-bg: #24262D;
+    --border: #404452;
+    --border-subtle: rgba(255, 255, 255, 0.10);
+    --text-primary: #FFFFFF;
+    --text-secondary: #D1D5DB;
+    --text-muted: #9CA3AF;
+    --accent: #60A5FA;
+    --accent-fg: #0F172A;
+    --accent-surface: #1E293B;
+    --accent-ink: #93C5FD;
+    --success-text: #4ADE80;
+    --danger-text: #FCA5A5;
+    --shadow-pill: 0 4px 16px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(255, 255, 255, 0.14);
+    --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.10);
+    --seg-track: #22242B;
+    --seg-active: #343742;
+    --seg-active-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    color: var(--text-primary);
+  }
+
+  /* ==========================================================================
+     BOARD LAYOUT (Shared chrome geometry — keep consistent across projects)
+     ========================================================================== */
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+  }
+
+  .sheet-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 728px;
+    margin: 0 auto;
+  }
+
+  .sheet-board {
+    background: var(--board-bg);
+    border-radius: var(--radius-board);
+    padding: 32px 26px 28px;
+    box-shadow: 0 0 0 1px var(--board-border);
+  }
+
+  .sheet-title {
+    margin: 0 0 22px 4px;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.24;
+    color: var(--board-title);
+  }
+
+  .split-card {
+    position: relative;
+    border-radius: var(--radius-split);
+    overflow: hidden;
+    background: linear-gradient(90deg, var(--light-bg) 0% 50%, var(--dark-bg) 50% 100%);
+    box-shadow: var(--split-shadow);
+  }
+
+  .split-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .split-header__label {
+    text-align: center;
+    padding: 22px 20px 8px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .split-header__label.mode-light {
+    color: var(--light-header-fg);
+  }
+
+  .split-header__label.mode-dark {
+    color: var(--dark-header-fg);
+  }
+
+  .option-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+
+  .option-badge {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    width: 38px;
+    height: 38px;
+    border-radius: 9999px;
+    display: grid;
+    place-items: center;
+    background: var(--badge-bg);
+    color: var(--badge-fg);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    box-shadow: var(--badge-shadow);
+  }
+
+  .pane {
+    position: relative;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Zoom board spacing: extra seam padding clears the center A/B/C/D circle */
+  .sheet-board--zoom .pane.mode-light {
+    padding: 30px 38px 30px 24px;
+  }
+
+  .sheet-board--zoom .pane.mode-dark {
+    padding: 30px 24px 30px 38px;
+  }
+
+  /* Context board spacing: full-width screen slice with balanced seam clearance */
+  .sheet-board--context .pane.mode-light {
+    padding: 22px 38px 24px 20px;
+  }
+
+  .sheet-board--context .pane.mode-dark {
+    padding: 22px 20px 24px 38px;
+  }
+
+  .option-row + .option-row .pane::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    height: 1px;
+  }
+
+  .option-row + .option-row .pane.mode-light::before {
+    left: 24px;
+    right: 32px;
+    background: var(--light-divider);
+  }
+
+  .option-row + .option-row .pane.mode-dark::before {
+    left: 32px;
+    right: 24px;
+    background: var(--dark-divider);
+  }
+
+  .numeric {
+    font-family: var(--font-numeric);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .context-frame {
+    width: 100%;
+  }
+
+  /* Add mockup-specific component styles below */
+</style>
+</head>
+<body>
+  <div class="sheet-stack">
+    <!-- Board 1: Component Zoom -->
+    <section class="sheet-board sheet-board--zoom" data-board="zoom">
+      <h1 class="sheet-title">새 기능, 어떻게 보여줄까?</h1>
+      <div class="split-card">
+        <div class="split-header">
+          <div class="split-header__label mode-light">라이트</div>
+          <div class="split-header__label mode-dark">다크</div>
+        </div>
+        <div class="split-rows" data-rows="zoom"></div>
+      </div>
+    </section>
+
+    <!-- Board 2: In-Context Screen Slice (omit when zoom and context are identical) -->
+    <section class="sheet-board sheet-board--context" data-board="context">
+      <h1 class="sheet-title">화면에선 이렇게 보여요</h1>
+      <div class="split-card">
+        <div class="split-header">
+          <div class="split-header__label mode-light">라이트</div>
+          <div class="split-header__label mode-dark">다크</div>
+        </div>
+        <div class="split-rows" data-rows="context"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Define each option once; script clones identically into Light & Dark panes -->
+  <template data-target="zoom" data-option="A">
+    <!-- Option A zoomed component markup -->
+  </template>
+  <template data-target="context" data-option="A">
+    <!-- Option A in-context screen slice markup -->
+  </template>
+
+  <script>
+    for (const tpl of document.querySelectorAll('template[data-target][data-option]')) {
+      const container = document.querySelector(`.split-rows[data-rows="${tpl.dataset.target}"]`);
+      if (!container) continue;
+      const row = document.createElement('div');
+      row.className = 'option-row';
+
+      const light = document.createElement('div');
+      light.className = 'pane mode-light';
+      light.appendChild(tpl.content.cloneNode(true));
+
+      const dark = document.createElement('div');
+      dark.className = 'pane mode-dark';
+      dark.appendChild(tpl.content.cloneNode(true));
+
+      const badge = document.createElement('div');
+      badge.className = 'option-badge';
+      badge.textContent = tpl.dataset.option;
+
+      row.append(light, dark, badge);
+      container.appendChild(row);
+    }
+  </script>
+</body>
+</html>

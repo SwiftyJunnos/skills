@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI 디자인 시안 보드"
+  short_description: "프로젝트 디자인 시스템에 맞춰 UI 옵션을 라이트·다크 50:50 분할 보드로 비교 시안 제작"
+  default_prompt: "$design-sheet 새 알림 배지 표시 방식을 현재 프로젝트 스타일에 맞춰 A~D 시안(디테일 + 화면 적용 2장)으로 비교해 주세요."
