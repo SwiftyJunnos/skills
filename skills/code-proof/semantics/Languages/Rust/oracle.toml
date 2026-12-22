@@ -1,5 +1,0 @@
-# The compiler the Rust rules must agree with (release profile: integer overflow wraps).
-compiler = "rustc"
-version = "1.98.1"
-edition = "2024"
-flags = ["-Copt-level=3", "-Cdebug-assertions=off"]

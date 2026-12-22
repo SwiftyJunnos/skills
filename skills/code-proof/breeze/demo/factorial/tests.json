@@ -1,5 +1,0 @@
-[
-  {"fn": "factorial", "args": [0], "returns": 1},
-  {"fn": "factorial", "args": [5], "returns": 120},
-  {"fn": "factorial", "args": [12], "returns": 479001600}
-]
