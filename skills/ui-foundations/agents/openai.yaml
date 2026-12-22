@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI 기초"
+  short_description: "위계, 여백, 색, 문구, 아이콘을 근거로 UI를 만들고 리뷰"
+  default_prompt: "$ui-foundations 이 화면을 리뷰하고 어색한 곳과 바꿀 값을 알려 주세요."
