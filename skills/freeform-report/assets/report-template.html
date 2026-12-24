@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>엔진 성능 비교. 숫자로 다시 재다.</title>
+<style>
+/* ==========================================================================
+   FREEFORM WHITEBOARD REPORT BASE
+   Explicitly light even when embedded in a dark host (e.g. T3 dark theme).
+   ========================================================================== */
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+html, body { margin: 0 !important; padding: 0 !important; }
+
+.board {
+  /* Core ink & baseline palette */
+  --ink: #111;
+  --mut: #5c5f66;
+  --bl: #5BC4F7;
+  --lb: #CFECFC;
+  --gr: #62C466;
+  --pu: #B79AF2;
+  --gy: #B9BEC7;
+  /* CVD-validated comparison palette */
+  --or: #F5924A;
+  --ol: #FBCFA8;
+  --pk: #D6559B;
+  --te: #6E7FE8;
+  --tl: #C3CBF7;
+  --ro: #D9694F;
+
+  color: var(--ink);
+  background: #fff radial-gradient(circle, #dcdde0 1.1px, transparent 1.4px) 0 0 / 24px 24px;
+  font: 15px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Apple SD Gothic Neo", Pretendard, "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+  padding: 64px 36px 72px;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* Host dark-mode isolation */
+.board :is(h1, h2, h3, h4, th, td, b, strong, p, em, s, div, span, summary) { color: inherit; }
+.board :is(.foot, .cap, small, em, .rl small, .ax span, td.mut, h3 small, th small, td small) { color: var(--mut); }
+.board code { color: inherit; background: none; padding: 0; border: 0; }
+.board td.z { color: #75787f; }
+.board .k { color: #1b6f9e; }
+.board .v { color: #5326a8; }
+.board mark { color: #111; }
+
+/* Layout & typography */
+.in { max-width: 960px; margin: auto; }
+section { margin-top: 112px; }
+h1 { font-size: 38px; line-height: 1.25; letter-spacing: -.025em; margin: 0 0 12px; text-wrap: balance; }
+h2 { font-size: 25px; line-height: 1.35; letter-spacing: -.02em; margin: 0 0 8px; text-wrap: balance; }
+h2 + .desc { line-height: 1.7; }
+h3 { font-size: 15px; margin: 36px 0 10px; }
+h3 small { font-weight: 400; font-size: 13px; margin-left: 6px; }
+h3.gap { margin-top: 64px; }
+.desc { margin: 0; max-width: 680px; color: #33353a; }
+.foot { font-size: 13px; margin: 18px 0 0; max-width: 680px; }
+.cap { font-size: 13px; margin: -6px 0 8px; }
+code, .call { font-family: "SF Mono", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", "Noto Sans CJK KR", monospace; }
+code { font-size: 11.5px; }
+
+/* Inline stage tag beside section h2 */
+.tk { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.tk > span { display: inline-flex; align-items: baseline; gap: 8px; font-size: 14px; font-weight: 500; letter-spacing: 0; white-space: nowrap; color: var(--mut); }
+.tk .chip { color: var(--ink); }
+
+/* Series colors */
+.bl { background: var(--bl); } .lb { background: var(--lb); }
+.gr { background: var(--gr); } .pu { background: var(--pu); } .gy { background: var(--gy); }
+.or { background: var(--or); } .ol { background: var(--ol); }
+.pk { background: var(--pk); } .te { background: var(--te); }
+.tl { background: var(--tl); } .ro { background: var(--ro); }
+
+/* Monospace dotted spec cards */
+.envs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 30px; }
+.env { display: inline-block; margin-top: 30px; }
+.hd { display: flex; align-items: center; gap: 14px; margin: 28px 0 0; }
+.call { border: 3px dotted #7ccb7f; padding: 13px 20px; font-size: 12.5px; line-height: 1.85; font-weight: 600; background: #fff; }
+
+/* Legend */
+.lg { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13px; margin: 0 0 14px; }
+.lg i { display: inline-block; width: 14px; height: 14px; border-radius: 5px; margin-right: 7px; vertical-align: -2px; }
+.lg.o .bl, .lg.o .gr { border-radius: 50%; }
+h2 + .desc + .lg { margin-top: 26px; }
+
+/* Stage chips, task glossary (.tr), verdict summary (.vd) */
+.chip { display: inline-block; border-radius: 8px; padding: 1px 10px; font-weight: 650; font-size: 13px; }
+.vds { margin-top: 26px; }
+.tr { display: grid; grid-template-columns: 170px minmax(0, 1fr) 210px; gap: 20px; padding: 18px 0; border-bottom: 1px solid #e0e2e6; }
+.tr .vs { width: auto; }
+.tr strong { font-size: 17px; font-weight: 650; letter-spacing: -.01em; }
+.tr p { margin: 5px 0 0; font-size: 14px; color: #33353a; }
+.tr dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-content: start; font-size: 14px; }
+.tr dt { color: var(--mut); }
+.tr dd { margin: 0; }
+
+.vd { display: flex; gap: 20px; padding: 18px 0; border-bottom: 1px solid #e0e2e6; }
+.vs { width: 170px; flex: none; display: flex; gap: 10px; align-items: baseline; font-size: 15px; }
+.vs b { font-weight: 600; }
+.vb { flex: 1; min-width: 0; }
+.vb strong { font-size: 18px; font-weight: 650; letter-spacing: -.01em; }
+.vb strong code { font-size: 16px; }
+.vb p { margin: 5px 0 0; font-size: 14px; color: #33353a; }
+.pill { float: right; border-radius: 999px; padding: 3px 13px; font-size: 13px; font-weight: 650; margin-left: 12px; }
+.pill.ok { background: #CDEFCF; }
+.pill.hold { background: #FFF1A8; }
+.pill.mix { background: var(--lb); }
+
+/* Segmented breakdown bar & conditional overlay */
+.seg { display: flex; gap: 2px; height: 92px; }
+.seg i { font-style: normal; min-width: 3px; border-radius: 3px; display: flex; flex-direction: column; justify-content: center; padding: 0; overflow: visible; line-height: 1.35; }
+.seg i:has(b) { padding: 0 14px; }
+.seg i:first-child { border-radius: 14px 3px 3px 14px; }
+.seg i:last-child { border-radius: 3px 20px 20px 3px; }
+.seg b { font-size: 14px; font-weight: 650; }
+.seg span { font-size: 21px; font-weight: 650; letter-spacing: -.02em; }
+.cond { display: flex; align-items: center; gap: 14px; margin-top: 12px; font-size: 13px; line-height: 1.5; }
+.cond i { height: 44px; border: 3px dotted var(--gr); background: #fff; flex: none; }
+
+/* Horizontal paired bar chart */
+.row { display: flex; align-items: center; gap: 14px; padding: 7px 0; }
+.rl { width: 178px; flex: none; font-size: 14px; line-height: 1.4; font-weight: 550; }
+.rl small { display: block; font-weight: 400; font-size: 12px; }
+.bars { flex: 1; min-width: 0; border-left: 1.5px solid #c9ccd2; display: grid; gap: 2px; }
+.track { display: flex; align-items: center; height: 19px; }
+.track i { height: 17px; border-radius: 0 5px 5px 0; min-width: 2px; flex: none; }
+.track b { font-size: 13px; font-weight: 600; margin-left: 8px; font-variant-numeric: tabular-nums; }
+.x { width: 62px; text-align: right; font-weight: 650; font-size: 17px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+
+/* Log-scale dot plot (circles = baseline, rounded squares = candidates) */
+.dr { padding: 4px 0; }
+.plot { flex: 1; min-width: 0; position: relative; }
+.ln { position: relative; height: 20px; }
+.plot u { position: absolute; top: -4px; bottom: -4px; width: 1px; background: #d5d7dc; }
+.board s { position: absolute; width: 13px; height: 13px; border-radius: 3px; margin-left: -6.5px; top: 3.5px; box-shadow: 0 0 0 2px #fff; text-decoration: none; }
+.plot .bl, .plot .gr, .la .bl, .la .gr { border-radius: 50%; }
+.ln b { position: absolute; top: -4px; font-size: 12.5px; font-weight: 600; line-height: 20px; font-variant-numeric: tabular-nums; background: #fff; padding: 0 2px; }
+.ln b.l { right: 16px; }
+.ln b.r { left: 16px; }
+.ax .plot { height: 18px; }
+.ax span { position: absolute; transform: translateX(-50%); font-size: 12px; }
+
+/* Concurrency / trend SVG line chart + vertical columns + sticky note */
+.conc { display: flex; gap: 40px; align-items: flex-end; }
+.lc { flex: 1; min-width: 0; padding: 8px 118px 34px 52px; }
+.la { position: relative; height: 280px; }
+.la svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.la path { fill: none; stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.la path.g { stroke: #e2e4e8; stroke-width: 1; }
+.la s { margin-top: -6.5px; }
+.s-or { stroke: var(--or); } .s-pk { stroke: var(--pk); } .s-te { stroke: var(--te); } .s-bl { stroke: var(--bl); } .s-gr { stroke: var(--gr); }
+.la span { position: absolute; transform: translateY(-50%); font-size: 13px; line-height: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sl { right: calc(100% + 13px); }
+.el { left: calc(100% + 13px); }
+.la em { position: absolute; top: calc(100% + 10px); transform: translateX(-50%); font-style: normal; font-size: 13px; white-space: nowrap; }
+
+.chart { display: flex; flex: 1; gap: 20px; border-bottom: 1.5px solid #c9ccd2; margin-bottom: 26px; height: 206px; align-items: flex-end; }
+.cg { flex: 1; position: relative; }
+.cg small { position: absolute; top: 100%; left: 0; right: 0; text-align: center; padding-top: 6px; font-size: 13px; }
+.cols { display: flex; gap: 4px; justify-content: center; align-items: flex-end; }
+.cols div { width: 44px; text-align: center; }
+.cols b { font-size: 13px; font-weight: 600; display: block; font-variant-numeric: tabular-nums; }
+.cols i { display: block; border-radius: 6px 6px 0 0; }
+
+.note { width: 226px; flex: none; background: #FFF1A8; padding: 18px; font-size: 14px; line-height: 1.6; margin-bottom: 26px; }
+.note p { margin: 0; }
+.note p + p { margin-top: 10px; }
+.note.wide { width: auto; margin: 32px 0 0; max-width: 680px; }
+
+/* Tables, quality highlights & snippet diff cards */
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; background: #fff; }
+td, th { padding: 9px 10px; border-bottom: 1px solid #e6e7ea; text-align: left; font-size: 14px; white-space: nowrap; }
+th { font-size: 12.5px; font-weight: 600; vertical-align: bottom; line-height: 1.4; }
+th small, td small { display: block; font-weight: 400; font-size: 11.5px; }
+.n { text-align: right; font-variant-numeric: tabular-nums; }
+.kr { margin-top: 26px; }
+.kr td, .kr th { padding-left: 5px; padding-right: 10px; }
+.q td, .q th { padding-right: 12px; }
+.share { font-variant-numeric: tabular-nums; }
+.share span { display: inline-block; width: 40px; height: 12px; border-radius: 4px; background: #eceef1; margin-right: 8px; vertical-align: -1px; }
+.share i { display: block; height: 100%; border-radius: 4px; background: var(--bl); }
+mark { background: #FFE77A; font-weight: 650; border-radius: 6px; padding: 2px 8px; margin-right: -8px; }
+
+.sns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+.sn { border: 3px dotted #7ccb7f; background: #fff; padding: 16px 18px; min-width: 0; }
+.sn h4 { margin: 0 0 10px; font-size: 15px; line-height: 1.4; }
+.sn small { display: block; font-weight: 400; font-size: 13px; }
+.sn div { padding: 7px 0; border-top: 1px solid #e6e7ea; }
+.sn span { font-size: 12px; color: #1b6f9e; font-weight: 600; }
+.sn p { margin: 0; font-size: 14px; line-height: 1.75; overflow-wrap: anywhere; }
+.sn mark { margin: 0; padding: 1px 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.sn mark i { font: 600 10px monospace; border: 1px solid #8a7420; border-radius: 3px; padding: 0 2px; margin: 0 1px; }
+
+/* Collapsible raw data appendix */
+details { margin-top: 96px; }
+summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+summary:focus-visible { outline: 3px solid var(--bl); outline-offset: 4px; }
+details td, details th { font-size: 12px; padding: 8px 7px; }
+details th { white-space: normal; }
+
+/* Responsive breakpoints */
+@media (min-width: 1000px) {
+  .board { padding: 88px 64px 96px; }
+  h1 { font-size: 46px; }
+  h2 { font-size: 29px; }
+  .rl { width: 210px; }
+  .cols div { width: 56px; }
+  .share span { width: 110px; }
+}
+@media (max-width: 640px) {
+  .board { padding: 40px 18px; }
+  h1 { font-size: 30px; }
+  h2 { font-size: 22px; }
+  .envs, .sns { grid-template-columns: 1fr; }
+  .hd { flex-wrap: wrap; }
+  .call { width: 100%; overflow-wrap: anywhere; padding: 12px; }
+  .tr { grid-template-columns: 1fr; gap: 8px; }
+  .vd { display: block; }
+  .vs { width: auto; margin-bottom: 8px; }
+  .vb strong { display: block; font-size: 16px; clear: both; padding-top: 6px; }
+  .pill { float: none; margin: 0; display: inline-block; }
+  .rl { width: 112px; }
+  .x { width: 44px; font-size: 14px; }
+  :is(.dr, .ax) { gap: 8px; }
+  :is(.dr, .ax) .rl { width: 92px; font-size: 13px; }
+  .ln b { font-size: 11.5px; }
+  .conc { display: block; }
+  .lc { padding: 8px 104px 34px 44px; }
+  .note { width: auto; margin-top: 44px; }
+  .cols div { width: 36px; }
+  .seg b { font-size: 11px; }
+  .seg i:has(b) { padding: 0 6px; }
+  .seg span { font-size: 15px; }
+  .q td, .q th { padding: 8px 3px; font-size: 12px; }
+  .q small { font-size: 10px; }
+  .q mark { padding: 2px 4px; margin-right: -4px; }
+  .q td:first-child { white-space: normal; }
+}
+</style>
+</head>
+<body>
+<main class="board">
+<div class="in">
+  <h1>엔진 성능 비교. 숫자로 다시 재다.</h1>
+  <p class="desc">현행 구현과 교체 후보를 같은 표본으로 측정해 나란히 놓았습니다. 단계마다 결론이 다릅니다.</p>
+
+  <div class="envs">
+    <div class="call">
+      <div><span class="k">현행</span>: <span class="v">Engine A 5.15</span></div>
+      <div><span class="k">표본</span>: <span class="v">실제 문서 7종, 1~110쪽</span></div>
+      <div><span class="k">측정</span>: <span class="v">5회 중앙값</span></div>
+    </div>
+    <div class="call">
+      <div><span class="k">후보 1</span>: <span class="v">Engine B 0.7.1</span></div>
+      <div><span class="k">후보 2</span>: <span class="v">Engine C 0.48.0</span></div>
+      <div><span class="k">환경</span>: <span class="v">Xeon 48스레드, release 빌드</span></div>
+    </div>
+  </div>
+
+  <!-- 1. 작업 설명란 -->
+  <section>
+    <h2>엔진이 하는 일, 세 가지.</h2>
+    <p class="desc">측정한 작업 범위입니다. 아래 비교 제목 옆에도 같은 단계 번호를 붙였습니다.</p>
+    <div class="vds">
+      <div class="tr">
+        <div class="vs"><span class="chip or">S1</span><b>열기·메타</b></div>
+        <div>
+          <strong>파일을 열어 쪽수와 크기를 확인합니다.</strong>
+          <p>손상·암호화 파일을 먼저 걸러내고 문서 메타데이터를 읽습니다.</p>
+        </div>
+        <dl><dt>결과</dt><dd>쪽수, 크기, 메타</dd><dt>지금</dt><dd>Engine A</dd></dl>
+      </div>
+      <div class="tr">
+        <div class="vs"><span class="chip te">S2</span><b>텍스트 추출</b></div>
+        <div>
+          <strong>본문 글자와 좌표를 한 자씩 꺼냅니다.</strong>
+          <p>텍스트가 온전한 문서는 OCR 대신 이 결과를 바로 씁니다.</p>
+        </div>
+        <dl><dt>결과</dt><dd>글자, 좌표</dd><dt>지금</dt><dd>Engine A</dd></dl>
+      </div>
+      <div class="tr">
+        <div class="vs"><span class="chip pk">S3</span><b>렌더링</b></div>
+        <div>
+          <strong>각 쪽을 200 DPI 이미지로 그립니다.</strong>
+          <p>레이아웃 분석과 OCR 모델이 이 이미지를 입력으로 받습니다.</p>
+        </div>
+        <dl><dt>결과</dt><dd>쪽당 RGB 이미지</dd><dt>지금</dt><dd>Engine A</dd></dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 판정 요약 -->
+  <section>
+    <h2>전부 바꾸진 않습니다. 확실히 빨라지는 곳부터.</h2>
+    <p class="desc">속도와 출력 일치 여부를 함께 본 단계별 판단입니다.</p>
+    <div class="vds">
+      <div class="vd">
+        <div class="vs"><span class="chip or">S1</span><b>열기·메타</b></div>
+        <div class="vb">
+          <span class="pill ok">✓ 교체 후보</span>
+          <strong><code>Engine B</code> 16~44배 빠름</strong>
+          <p>모든 표본을 중앙값 1 ms 안에 엽니다. 잠금이 없어 동시 요청에도 빠릅니다.</p>
+        </div>
+      </div>
+      <div class="vd">
+        <div class="vs"><span class="chip te">S2</span><b>텍스트 추출</b></div>
+        <div class="vb">
+          <span class="pill hold">? 조건부 검토</span>
+          <strong><code>Engine C</code> 2.5배 빠르지만 좌표 검증 필요</strong>
+          <p>한글 글자 수는 일치하지만 세로 좌표 오차 보정이 남아 있습니다.</p>
+        </div>
+      </div>
+      <div class="vd">
+        <div class="vs"><span class="chip pk">S3</span><b>렌더링</b></div>
+        <div class="vb">
+          <span class="pill mix">⇄ 나눠 쓰기</span>
+          <strong>긴 문서는 3.9배, 대형 벡터는 현행 우세</strong>
+          <p>쪽수가 많은 문서는 병렬 렌더링 이득이 크고, 단일 대형 그림은 현행이 빠릅니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 단계 비교 예시 (수평 막대 + 포스트잇) -->
+  <section>
+    <h2 class="tk">긴 문서는 빠르게. 무거운 그림은 현행으로.<span><span class="chip pk">S3</span>각 쪽을 200 DPI 이미지로 그리기</span></h2>
+    <p class="desc">1스레드끼리는 차이가 작습니다. 격차는 잠금 없이 여러 쪽을 동시에 그릴 때 벌어집니다.</p>
+    <div class="hd">
+      <div class="call">
+        <div><span class="k">현행</span>: <span class="v">Engine A 1스레드</span></div>
+        <div><span class="k">후보</span>: <span class="v">Engine B 1스레드 · 4스레드</span></div>
+      </div>
+    </div>
+
+    <h3>문서별 렌더링 시간 <small>쪽당 ms, 짧을수록 빠름</small></h3>
+    <div class="lg">
+      <span><i class="bl"></i>Engine A 1스레드</span>
+      <span><i class="ol"></i>Engine B 1스레드</span>
+      <span><i class="or"></i>Engine B 4스레드</span>
+    </div>
+    <p class="cap">오른쪽 배수는 Engine A 대비 Engine B 4스레드 기준입니다.</p>
+    <div class="row">
+      <div class="rl">제안요청서 A<small>110쪽</small></div>
+      <div class="bars">
+        <div class="track" title="Engine A 23.4 ms/쪽 · 3회"><i class="bl" style="width:calc((100% - 92px)*0.711)"></i><b>23.4</b></div>
+        <div class="track" title="Engine B 1t 20.0 ms/쪽 · 3회"><i class="ol" style="width:calc((100% - 92px)*0.606)"></i><b>20.0</b></div>
+        <div class="track" title="Engine B 4t 6.0 ms/쪽 · 3회"><i class="or" style="width:calc((100% - 92px)*0.182)"></i><b>6.0</b></div>
+      </div>
+      <div class="x">3.9배</div>
+    </div>
+    <div class="row">
+      <div class="rl">API 명세서<small>13쪽</small></div>
+      <div class="bars">
+        <div class="track" title="Engine A 32.5 ms/쪽 · 5회"><i class="bl" style="width:calc((100% - 92px)*0.985)"></i><b>32.5</b></div>
+        <div class="track" title="Engine B 1t 24.8 ms/쪽 · 5회"><i class="ol" style="width:calc((100% - 92px)*0.752)"></i><b>24.8</b></div>
+        <div class="track" title="Engine B 4t 7.7 ms/쪽 · 5회"><i class="or" style="width:calc((100% - 92px)*0.233)"></i><b>7.7</b></div>
+      </div>
+      <div class="x">4.2배</div>
+    </div>
+    <p class="foot">Engine A 시간에는 RGB 변환이 포함되고, Engine B는 RGBA 버퍼에서 끝납니다.</p>
+
+    <h3 class="gap">품질 대조 <small>노란 칸이 기준과 다른 값</small></h3>
+    <div class="tw">
+      <table class="kr q">
+        <thead>
+          <tr><th>문서</th><th class="n">기준<small>Engine A</small></th><th class="n">후보 1<small>Engine B</small></th><th class="n">후보 2<small>Engine C</small></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>제안요청서 A<small>110쪽</small></td>
+            <td class="n"><b>48,088</b></td>
+            <td class="n">48,088<small>일치</small></td>
+            <td class="n"><mark>49,751</mark><small>+1,663</small></td>
+          </tr>
+          <tr>
+            <td>API 명세서<small>13쪽</small></td>
+            <td class="n"><b>4,486</b></td>
+            <td class="n">4,486<small>일치</small></td>
+            <td class="n">4,486<small>일치</small></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. 접혀 있는 원본 수치 부록 -->
+  <details>
+    <summary>전체 원본 수치 보기 (단위: ms, 중앙값)</summary>
+    <div class="tw">
+      <table>
+        <thead><tr><th>문서</th><th class="n">쪽수</th><th class="n">Engine A</th><th class="n">Engine B 1t</th><th class="n">Engine B 4t</th></tr></thead>
+        <tbody>
+          <tr><td>제안요청서 A</td><td class="n">110</td><td class="n">2,576.8</td><td class="n">2,196.0</td><td class="n">658.4</td></tr>
+          <tr><td>API 명세서</td><td class="n">13</td><td class="n">422.2</td><td class="n">322.4</td><td class="n">100.1</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</div>
+</main>
+</body>
+</html>

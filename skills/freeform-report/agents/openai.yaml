@@ -1,0 +1,4 @@
+interface:
+  display_name: "Freeform HTML 보고서"
+  short_description: "벤치마크·비교·조사 결과를 Apple Freeform 화이트보드 스타일의 단일 오프라인 HTML 보고서로 제작"
+  default_prompt: "$freeform-report 이 측정 결과를 데이터 형식에 맞는 차트와 표로 정리해 Apple Freeform 스타일의 단일 HTML 보고서로 만들어 주세요."
