@@ -31,12 +31,13 @@ Store no tokens, lease IDs, device inventories or run history in the skill or it
 
 ## Device workflow
 
-1. Load the installed `simlock` skill through the session's skill catalog and complete its setup and installed-rules checks.
-2. Call `device_list` and select a ready host with `kind: "simlock"` using the configuration rules above. Pass its returned `hostId` and catalog device `id` explicitly to `device_open`.
-3. Let T3 acquire and renew the lease and manage connection and authentication. Drive the leased device with the bound `agent-device` command it returns. The standalone proxy-connect examples in `simlock instructions` are for other connection paths.
-4. Stay within the configured session lease limit. Use T3's leases for this work; separate Simlock CLI or MCP leases would reserve additional devices.
-5. When the pool is busy, wait for capacity or continue device-independent work. Follow the tool's recovery advice after a timeout. Report a missing, unavailable or ambiguous Simlock host; do not fall back to the `local` host or boot an unmanaged device.
-6. Return only this session's devices with `device_close` after the device work. Other sessions keep their own leases.
-7. Run simulator tests against the leased device with Xcode parallel simulator cloning disabled. Follow the installed Simlock rules for builds that use its private device set.
+1. Finish device-free compilation (`build` or `build-for-testing` with `-destination 'generic/platform=iOS Simulator'`) before leasing a simulator so slots are held only during active device execution.
+2. Load the installed `simlock` skill through the session's skill catalog and complete its setup and installed-rules checks.
+3. Call `device_list` and select a ready host with `kind: "simlock"` using the configuration rules above. Pass its returned `hostId` and catalog device `id` explicitly to `device_open`.
+4. Let T3 acquire and renew the lease and manage connection and authentication. Drive the leased device with the bound `agent-device` command it returns. The standalone proxy-connect examples in `simlock instructions` are for other connection paths.
+5. Stay within the configured session lease limit. Use T3's leases for this work; separate Simlock CLI or MCP leases would reserve additional devices.
+6. When the pool is busy, wait for capacity or continue device-independent work. Follow the tool's recovery advice after a timeout. Report a missing, unavailable or ambiguous Simlock host; do not fall back to the `local` host or boot an unmanaged device.
+7. Run simulator XCTest suites with `test-without-building` against the prebuilt artifacts on the leased device and parallel simulator cloning disabled (`-parallel-testing-enabled NO`). Follow the installed Simlock rules for builds that use its private device set.
+8. Call `device_close` for this session's devices immediately after tests or captures finish, before writing reports or starting unrelated edits. Other sessions keep their own leases.
 
 The worker's global running limit controls actual iOS and Android execution together. T3's source request limit may be higher to admit waiting sessions; local preferences do not change either limit.
