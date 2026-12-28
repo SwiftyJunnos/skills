@@ -1,6 +1,6 @@
 # Loop Contract & Starter Blueprints
 
-Reference loaded when creating or updating a T3 Code loop.
+Reference loaded when creating or updating a **routine** (scheduled or webhook) T3 Code loop. For completion-driven continuous loops (Drain or Converge) or Hybrid loops, load [`continuous-runner.md`](continuous-runner.md).
 
 ## Trigger and session defaults
 
