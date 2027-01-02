@@ -72,16 +72,6 @@
       "sourceUrl": "https://github.com/emilkowalski/skills.git",
       "updatedAt": "2026-12-18T06:00:39.653Z"
     },
-    "better-microcopy": {
-      "commit": "f9b2acd00367720aee73ebc77cc2619f1fd75f0e",
-      "installedAt": "2026-12-29T16:36:42.599Z",
-      "skillFolderHash": "484f13147cf2f48733a7723e8a9f5d4c484e76c8",
-      "skillPath": "skills/better-microcopy/SKILL.md",
-      "source": "rileycx/better-microcopy",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/rileycx/better-microcopy.git",
-      "updatedAt": "2026-12-29T16:36:42.599Z"
-    },
     "choreograph": {
       "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
       "installedAt": "2026-12-08T22:15:31.077Z",
